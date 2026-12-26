@@ -54,7 +54,7 @@ form{display:grid;gap:14px;margin-top:12px}label{display:grid;gap:4px;font-size:
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px}
 .note{color:var(--mut);font-size:14px;margin:0}.err{color:var(--red)}
 article{padding:20px 0;border-bottom:1px solid var(--line)}article h3{margin:0}article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
-.ava{display:flex;gap:16px;align-items:center;margin-top:16px}.ava>button{padding:0;border-radius:50%;width:112px;height:112px;overflow:hidden;flex:none;border:3px solid var(--line)}.ava img{width:100%;height:100%;object-fit:cover;display:block}.ava>svg{width:88px;height:88px;flex:none}.soc a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none}.ava input+.soc{margin-top:10px}#arch{padding-top:16px}.view #tabs{display:none}.view #panel{padding-bottom:40px}.view #zoom{bottom:20px}.view #msg{width:max-content}@media(max-width:600px){.view h1{font-size:20px}.view h1 svg{width:30px;height:30px}.view #stat{display:none}.view header{gap:8px;justify-content:space-between}.view .find{order:5;flex:1 1 100%}.view .seg button{padding:0 10px}.view header .seg{order:3}.view #more{padding:0 12px}}h3 .note{font-weight:400}
+.ava{display:flex;gap:16px;align-items:center;margin-top:16px}.ava>button{padding:0;border-radius:50%;width:112px;height:112px;overflow:hidden;flex:none;border:3px solid var(--line)}.ava img{width:100%;height:100%;object-fit:cover;display:block}.ava>svg{width:88px;height:88px;flex:none}.soc a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--soft);font-weight:700;font-size:14px;text-decoration:none}.ava input+.soc{margin-top:10px}#arch{padding-top:16px}.view #tabs{display:none}.view #msg{width:max-content}@media(max-width:600px){.view h1{font-size:20px}.view h1 svg{width:30px;height:30px}.view #stat{display:none}.view header{gap:8px;justify-content:space-between}.view .find{order:5;flex:1 1 100%}.view .seg button{padding:0 10px}.view header .seg{order:3}.view #more{padding:0 12px}}h3 .note{font-weight:400}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}.pics button{padding:0;height:120px;overflow:hidden;background:var(--bg)}.pics img{width:100%;height:100%;object-fit:cover;display:block}
 .docs a{display:block;padding:6px 0;overflow-wrap:anywhere}summary{cursor:pointer;padding:12px 0;color:var(--mut)}
 /* строка ввода */
@@ -76,11 +76,15 @@ dialog ol{padding-left:20px;margin:12px 0}dialog ol li{list-style:decimal;paddin
 @media(min-width:1000px){.side #dock{left:calc(50% - 240px);width:min(760px,calc(100% - 512px))}.side #zoom{display:none}.side #panel{padding-bottom:40px}}
 @media(max-width:900px){header{padding:10px 16px;gap:10px 12px}#stat{flex:1 1 200px;margin:0}.find{flex:1 1 180px;width:auto}#panel{padding:16px 16px 190px}#rest{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#fam{width:min(480px,calc(100% - 24px))}#fam h2{margin-bottom:8px}#fam p{margin:0 0 8px}#fam label.ck{display:flex;gap:10px;align-items:start;color:var(--ink);line-height:20px}#fam label.ck input{width:20px;height:20px;min-height:20px;flex:none;margin:0;accent-color:var(--g)}.trap{position:absolute;left:-9999px}
+#hint{position:absolute;left:6px;bottom:calc(100% + 6px);display:flex;align-items:flex-end;gap:4px;max-width:calc(100% - 12px)}#hint svg{width:92px;height:84px;flex:none;margin-right:-14px}#hint .side{display:none}#hint div{position:relative;background:#fff;border-radius:16px;box-shadow:var(--sh),0 0 0 1px var(--line);padding:12px 40px 12px 16px;font-weight:600;font-size:15px;line-height:21px;max-width:400px;margin-bottom:22px}#hint div::before{content:'';position:absolute;left:-7px;bottom:16px;width:14px;height:14px;background:#fff;transform:rotate(45deg);box-shadow:-1px 1px 0 var(--line)}#hint button{position:absolute;right:2px;top:2px;border:0;background:none;min-height:36px;width:36px;padding:0;font-size:18px;color:var(--mut)}#hint .arm{transform-origin:52px 50px;animation:arm 1.3s ease-in-out 5}@keyframes arm{50%{transform:rotate(12deg)}}@media(min-width:1360px){body:not(.side) #hint{left:auto;right:calc(100% + 8px);bottom:6px;width:min(250px,calc(50vw - 404px));max-width:none;flex-direction:column-reverse;align-items:flex-end;gap:12px}body:not(.side) #hint svg{width:120px;height:110px;margin:0}body:not(.side) #hint div{margin:0;width:100%}body:not(.side) #hint div::before{left:auto;right:64px;bottom:-7px;box-shadow:1px 1px 0 var(--line)}body:not(.side) #hint .down{display:none}body:not(.side) #hint .side{display:block;transform-origin:50px 62px;animation:arm2 1.3s ease-in-out 5}}@keyframes arm2{50%{transform:translateX(3px) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){#hint .arm{animation:none!important}}
+.fill{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.fill b{font-weight:800}.fill i{display:block;height:8px;border-radius:4px;background:#F0DECA;margin:8px 0;overflow:hidden}.fill i i{margin:0;height:100%;background:var(--g)}.fill .row button{min-height:36px;padding:0 12px;border-color:var(--g);color:var(--g)}label.miss>span,label.miss{color:var(--g);font-weight:700}label.miss input,label.miss select{border-color:var(--g);background:#FFF6EF}
+@media(max-width:600px){#who{flex:1 1 0;max-width:none}#ask .row{gap:6px}#ask .row .main,#fold{padding:0 12px}}
 </style></head><body>
 <header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V20M20 29l-8-7M20 26l8-7" stroke="#8A5A3A" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="11" cy="17" r="7.5" fill="#2F6F9F"/><circle cx="29" cy="15" r="7.5" fill="#A63A66"/><circle cx="16" cy="8.5" r="6.5" fill="#E3A32B"/><circle cx="23.5" cy="10" r="6.5" fill="#4C9455"/></svg>Родовое древо</h1><p id="stat"></p>
 <div class="rel find"><input id="q" type="search" placeholder="Имя или номер" aria-label="Поиск по имени или номеру" autocomplete="off"><div id="hits" class="pop" hidden></div></div>
 <div class="seg"><button id="mA" aria-pressed="true">Предки</button><button id="mF" aria-pressed="false">Вся семья</button></div>
-<div class="rel"><button id="more" aria-expanded="false" aria-controls="menu">Меню</button><div id="menu" class="pop" hidden><button id="all">Архив рода</button><button id="pdf">Печать в PDF</button><button id="aiB" class="live">Помощник ИИ: настройка</button><a id="sheet" target="_blank" rel="noopener" hidden>Открыть таблицу</a></div></div>
+<div class="rel"><button id="more" aria-expanded="false" aria-controls="menu">Меню</button><div id="menu" class="pop" hidden><button id="all">Архив рода</button><button id="pdf">Печать в PDF</button><button id="meB" hidden>Кто я</button><button id="tgB" class="live">Заявки в Телеграме: настройка</button><button id="aiB" class="live">Помощник ИИ: настройка</button><a id="sheet" target="_blank" rel="noopener" hidden>Открыть таблицу</a></div></div>
 </header>
 <main>
 <div id="view" aria-label="Схема древа"></div>
@@ -92,7 +96,7 @@ dialog ol{padding-left:20px;margin:12px 0}dialog ol li{list-style:decimal;paddin
 <div id="arch" hidden><p id="amsg" class="note" role="status"></p><button id="anew" class="main">Добавить в архив</button>
 <form id="af" hidden><label>Название<input id="aft" maxlength="200" placeholder="Например: переезд в 1954 году"></label><label>Текст<textarea id="afx" rows="7" placeholder="История, воспоминание, расшифровка"></textarea></label><label>Откуда это известно<input id="afs" maxlength="300" placeholder="Кто рассказал или какой документ"></label><label>Фото и документы, до 30 МБ каждый<input id="aff" type="file" multiple accept="image/*,.pdf,.txt,.doc,.docx"></label><p id="afk" class="note"></p><div class="row"><button id="afo" class="main">Готово</button><span id="afm" class="note" role="status"></span></div></form>
 <div id="alist"></div></div></aside>
-<div id="dock" hidden><div id="log" hidden aria-live="polite"></div>
+<div id="dock" hidden><div id="hint" hidden><svg viewBox="0 0 92 84" aria-hidden="true"><path d="M8 84c0-21 9-31 25-31s25 10 25 31z" fill="#BF4520"/><rect x="27" y="44" width="12" height="14" rx="6" fill="#EFC3A0"/><circle cx="33" cy="29" r="18" fill="#F6D2B3"/><path d="M14 29C12 10 24 5 34 6c13 0 20 9 18 22-4-2-8-6-10-10-6 6-17 8-28 11z" fill="#6B4230"/><circle cx="27" cy="31" r="2" fill="#3B2A21"/><circle cx="40" cy="31" r="2" fill="#3B2A21"/><path d="M27 38q6 6 13 0" stroke="#9A3516" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="arm down"><path d="M52 60c8 2 12 8 13 15" stroke="#BF4520" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="65.500" cy="77" r="5.500" fill="#F6D2B3"/></g><g class="arm side"><path d="M50 62c7 3 13 3 22 0" stroke="#BF4520" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="76" cy="60" r="5.500" fill="#F6D2B3"/><path d="M79 59.500h9" stroke="#F6D2B3" stroke-width="4" stroke-linecap="round"/></g></svg><div><span id="hintT"></span><button type="button" id="hintX" aria-label="Закрыть подсказку">×</button></div></div><div id="log" hidden aria-live="polite"></div>
 <form id="ask"><div id="fl"></div><textarea id="t" rows="1" placeholder="Расскажи о человеке. Например: заполняем 2-3…" aria-label="Сообщение помощнику"></textarea>
 <div class="row"><button type="button" id="att" class="ico" aria-label="Прикрепить фото, документ или голосовую запись"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mic" class="ico" aria-label="Говорить голосом"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div id="wave" hidden aria-hidden="true"></div><span id="who"></span><button type="button" id="fold" hidden>Свернуть</button><button id="send" class="main">Отправить</button></div><input id="file" type="file" multiple hidden accept="image/*,audio/*,.pdf,.txt,.m4a,.mp3,.wav,.ogg"></form></div>
 </main>
@@ -100,13 +104,17 @@ dialog ol{padding-left:20px;margin:12px 0}dialog ol li{list-style:decimal;paddin
 <ol><li>Открой <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">ключи Google AI Studio</a> и войди в свой аккаунт.</li><li>Создай ключ и включи оплату: кнопка Set up billing рядом с проектом, предоплата 5 $. Автопополнение (auto-reload) не включай.</li><li>Скопируй ключ и вставь сюда.</li></ol>
 <form id="sf"><label>Ключ Gemini<input id="sk" type="password" autocomplete="off" placeholder="Вставь ключ"></label><p id="sm" class="note" role="status"></p><div class="row"><button class="main">Подключить</button><button type="button" id="sp" class="sec">Я пополнил счёт</button><button type="button" id="so">Отключить</button><button type="button" id="sx">Закрыть</button></div></form>
 <p class="note" style="margin-top:16px">Пополнить счёт: <a href="https://aistudio.google.com/billing?billing=01205A-5B1F47-8E1B90" target="_blank" rel="noopener">страница оплаты</a>, кнопка Buy credits. Без ИИ всё остальное работает как обычно.</p></dialog>
+<dialog id="tg" aria-labelledby="tgh"><h2 id="tgh">Заявки в Телеграме</h2><p id="tgs" class="note" role="status"></p>
+<ol id="tgo"><li>Открой в Телеграме <a href="https://t.me/BotFather" target="_blank" rel="noopener">BotFather</a> и отправь ему <b>/newbot</b>.</li><li>Напиши название, например «Родовое древо», затем имя латиницей, оно должно заканчиваться на bot.</li><li>BotFather пришлёт ключ вида 123456:ABC… Скопируй его и вставь сюда.</li></ol>
+<form id="tgf"><label id="tgl">Ключ бота<input id="tgk" type="password" autocomplete="off" placeholder="Вставь ключ"></label><p id="tgm" class="note err" role="status"></p><div class="row"><button id="tgc" class="main">Подключить</button><a id="tga" target="_blank" rel="noopener" hidden>Открыть бота и нажать Start</a><button type="button" id="tgr" hidden>Я нажал Start</button><button type="button" id="tgx" hidden>Отключить</button><button type="button" id="tgz">Закрыть</button></div></form></dialog>
+<dialog id="fam" aria-labelledby="fmh"><div id="fmb"></div></dialog>
 <dialog id="big" aria-label="Просмотр фото"><div class="row"><span id="bn"></span><button id="bp">Назад</button><button id="bx">Вперёд</button><button id="bc">Закрыть</button></div><img id="bi" alt=""></dialog>
 <script type="text/plain" id="app">
 {
 // null = живая работа с Диском; в страховочной копии сюда вставлены данные, и страница только показывает
 const SNAP=/*SNAP*/null;
 const VIEW=!!window.DREVO; // открытая версия для других: только просмотр, данные уже отобраны сервером
-const HOST='https://rskobets-ctrl.github.io';
+const HOST='https://rskobets-ctrl.github.io',GATE=''; // GATE — приём сообщений от родственников
 const LIVE=!SNAP&&!!window.google?.script;
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const srv=(f,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[f](...a));
@@ -141,6 +149,12 @@ const sexOf=p=>(p?.['Пол']||'')[0]?.toLowerCase();
 const mates=id=>spouses(id).filter(s=>sexOf(P.get(s))&&sexOf(P.get(s))!==sexOf(P.get(id)));
 // дети, у которых записан только этот родитель
 const lone=id=>kids(id).filter(k=>!P.has(P.get(k)['Отец'])||!P.has(P.get(k)['Мать']));
+// записан один родитель, а у него есть супруг: проверить, не общий ли ребёнок
+const halfKids=()=>D.people.filter(p=>{const one=['Отец','Мать'].map(c=>p[c]).filter(x=>P.has(x));return named(p)&&one.length===1&&mates(one[0]).some(x=>x!==p.ID)&&!D.links.some(l=>l.child===p.ID&&/второй родитель другой/i.test(l.note))});
+// ЗАПОЛНЕНО: вес каждого базового сведения, в сумме 100. У детей работа не считается. То же правило в Code.gs: filled_
+const NEED=[['s','Фамилия',10,1],['n','Имя',10,2],['o','Отчество',10,3],['y','Год рождения',10,9],['d','День и месяц рождения',5,9],['p','Место рождения',10,13],['a','Жив(а) или нет',10,14],['x','Год смерти',5,15],['w','Кем работает или работал(а)',10,24],['f','Фото',15,31],['F','Отец',5,20],['M','Мать',5,21]];
+const hasOf=p=>{if(raw.fill)return raw.fill.find(x=>x[0]===p.ID)?.[1]||'';const b=+yr(p['Дата рождения']),g=p['Колено от дочери'];return[p['Фамилия']&&'s',p['Имя']&&'n',p['Отчество']&&'o',b&&'y',/^\d{1,2}\.\d{1,2}\./.test(p['Дата рождения'])&&'d',p['Место рождения']&&'p',(p['Жив(а)']||p['Дата смерти'])&&'a',dead(p)&&'D',yr(p['Дата смерти'])&&'x',p['Род занятий']&&'w',PH.has(p.ID)&&'f',named(P.get(p['Отец']))&&'F',named(P.get(p['Мать']))&&'M',!dead(p)&&(b?b>new Date().getFullYear()-18:g!==''&&+g<=0)&&'k'].filter(Boolean).join('')};
+const filled=p=>{const h=hasOf(p),l=NEED.filter(x=>x[0]==='x'?h.includes('D'):x[0]!=='w'||!h.includes('k')).map(x=>x[0]==='a'&&h.includes('D')?[...x.slice(0,2),5,x[3]]:x),all=l.reduce((a,x)=>a+x[2],0),miss=l.filter(x=>!h.includes(x[0]));return{pct:Math.round(100*(all-miss.reduce((a,x)=>a+x[2],0))/all),miss:miss.map(x=>[x[0],x[1],Math.max(1,Math.round(100*x[2]/all)),x[3]])}};
 const kin=path=>{const n=path.length,m=path[n-1]==='f';return n===0?'дочь':n===1?(m?'отец':'мать'):n===2?(m?'дедушка':'бабушка'):'пра'.repeat(n-2)+(m?'дед':'бабушка')};
 const code=path=>path===''?'0-1':path.length+'-'+(parseInt(path.replace(/f/g,'0').replace(/m/g,'1'),2)+1);
 const unpath=s=>{if(s==='0'||s==='0-1')return'';const m=s.match(/^(\d+)-(\d+)$/);if(!m||+m[1]>12||+m[2]<1||+m[2]>2**m[1])return null;return(+m[2]-1).toString(2).padStart(+m[1],'0').replace(/0/g,'f').replace(/1/g,'m')};
@@ -168,7 +182,7 @@ const HEAD=['','дед по отцу','бабушка по отцу','дед п�
 const pathOf=()=>{const m=new Map(),go=(id,p)=>{if(!P.has(id)||p.length>40)return;if(!m.has(id))m.set(id,p);go(P.get(id)['Отец'],p+'f');go(P.get(id)['Мать'],p+'m')};if(root)go(root.ID,'');return m};
 
 // РАСКЛАДКА И РИСУНОК
-const CW=196,CH=152,LW=300,GAP=20,U=CW+GAP,RG=60,RH=CH+RG,TOPY=52,FAMG=30;
+const CW=196,CH=172,LW=300,GAP=20,U=CW+GAP,RG=60,RH=CH+RG,TOPY=52,FAMG=30;
 let mode='a',zoom=1,cur;
 const mine=(a,p,path)=>p&&a.person===p.ID||path!=null&&a.person==='slot-'+path;
 // Раскладка по контуру: у каждого блока помним край в каждом поколении, соседние блоки раздвигаем ровно настолько, чтобы никто ни на кого не наехал
@@ -187,9 +201,10 @@ function build(){
   const desc=(id,g,b,G,k0=0)=>{placed.add(id);const p=P.get(id),sp=spouses(id).filter(s=>!placed.has(s));sp.forEach(s=>placed.add(s));
     const ks=kids(id).filter(k=>!placed.has(k));let low=null;const kx=[];
     for(const k of ks){if(placed.has(k))continue;const d=desc(k,g-1,b,G,k0+1);if(low){const r=room(low,d)+(d.c.length>1||kx[kx.length-1][1].many?FAMG:0);d.many=d.c.length>1;move(d,r);join(low,d)}else{low=d;d.many=d.c.length>1}kx.push([k,d,d.x])}
-    const pts=kx.map(([k,,x])=>[k,x]),mid=pts.length?(pts[0][1]+pts[pts.length-1][1])/2:0,me=ONE();
-    put1(me,mid,g,{p,b,kin:kinSide(G,k0,p)});sp.forEach((s,i)=>put1(me,mid+(i+1)*U,g,{p:P.get(s),b:5,kin:{м:'муж',ж:'жена'}[sexOf(P.get(s))]||'супруг(а)',wed:1}));me.x=mid;
-    const by=new Map();for(const[k,x]of pts){const q=P.get(k),o=q[A]===id?q[B]:q[A],i=sp.indexOf(o),ux=i<0?mid:mid+(i+.5)*U;if(!by.has(ux))by.set(ux,{g:g-1,b,up:[{x:ux,wed:i>=0}],dn:[]});by.get(ux).dn.push({x})}
+    const pts=kx.map(([k,,x])=>[k,x]),mid=pts.length?(pts[0][1]+pts[pts.length-1][1])/2:0,at=mid-(sp.length?U/2:0),me=ONE();
+    put1(me,at,g,{p,b,kin:kinSide(G,k0,p)});sp.forEach((s,i)=>put1(me,at+(i+1)*U,g,{p:P.get(s),b:5,kin:{м:'муж',ж:'жена'}[sexOf(P.get(s))]||'супруг(а)'}));me.x=at;
+    // семья: супруг (или никто) → дети. Записаны оба родителя — линия идёт от обоих; записан один — только от него
+    const by=new Map(sp.map((s,i)=>[i,{g:g-1,b,up:[{x:at},{x:at+(i+1)*U}],dn:[]}]));for(const[k,x]of pts){const q=P.get(k),i=sp.indexOf(q[A]===id?q[B]:q[A]);if(!by.has(i))by.set(i,{g:g-1,b,up:[{x:at}],dn:[]});by.get(i).dn.push({x})}
     me.f.push(...by.values());if(low){low.x=null;join(me,low)}return me};
   // предок со своими братьями и сёстрами, над ним — его родители
   const place=n=>{const b=clan(n.path),left=n.path.endsWith('f'),F=n.f&&place(n.f),M=n.m&&place(n.m);let own=put1(ONE(),0,n.gen,{p:n.p,b,path:n.path,kin:kin(n.path)});own.x=0;if(n.path===''){own.e.set(0,[-U/2-24,U/2+24])}const sib=[];
@@ -209,11 +224,10 @@ function build(){
   for(const f of t.f.sort((a,b)=>(b.z-b.a)-(a.z-a.a))){const q=tr.get(f.g)||[];tr.set(f.g,q);let k=q.findIndex(o=>o.every(w=>w.z+14<f.a||w.a-14>f.z));if(k<0)k=q.push([])-1;q[k].push(f);f.k=k}
   const STEP=18,ys=new Map();let y=TOPY;for(let g=max;g>=min;g--){ys.set(g,y);y+=CH+RG+STEP*Math.max(0,(tr.get(g-1)?.length||1)-1)}
   const Y=g=>ys.get(g),lines=[];
-  for(const f of t.f){const n=tr.get(f.g).length,y1=Y(f.g),y0=Y(f.g+1)+CH,h=y0+(y1-y0-STEP*(n-1))/2+STEP*f.k,R=10,mx=f.up.reduce((a,u)=>a+u.x,0)/f.up.length,o={b:f.b,main:f.main};
+  for(const f of t.f){const n=tr.get(f.g).length,y0=Y(f.g+1)+CH,y1=Y(f.g)??y0+RG+STEP*(n-1),h=y0+(y1-y0-STEP*(n-1))/2+STEP*f.k,R=10,mx=f.up.reduce((a,u)=>a+u.x,0)/f.up.length,o={b:f.b,main:f.main};
     const bend=(x,ye)=>{const s=Math.sign(mx-x),r=Math.min(R,Math.abs(mx-x)),v=Math.sign(h-ye);return r<1?`M${x} ${ye}V${h}`:`M${x} ${ye}V${h-v*r}Q${x} ${h} ${x+s*r} ${h}H${mx}`};
-    for(const u of f.up)lines.push([bend(u.x,u.wed?y0-CH/2:y0),0,o]);
+    for(const u of f.up)lines.push([bend(u.x,y0),0,o]);
     for(const d of f.dn)lines.push([bend(d.x,y1),d.half,d===f.dn[0]||!f.main?o:{b:f.b}])}
-  for(const c of t.c)if(c.wed)lines.push([`M${c.x-U+CW/2} ${Y(c.g)+CH/2}H${c.x-CW/2}`,0,{b:5}]);
   const cards=t.c.map(({x,g,...o})=>({x:x-CW/2,y:Y(g),g,...o}));
   return{cards,lines,heads:t.h||[],placed,max,min,Y,w:r-l+LW,h:Math.max(...cards.map(c=>c.y))+CH+44}
 }
@@ -252,8 +266,8 @@ function svg(t,fam){
       else if(sx)o+=`<g transform="translate(${CW-78} 13) scale(1.6)">${face(sx,me?'#fff':BR[k.b],me?'#BF4520':'#fff')}</g>`;
       add(p['Фамилия']||p['Имя'],me?18:16,700,ink,w-off);if(p['Фамилия'])add(p['Имя']||'?',15,anc?700:600,ink,w-off);if(p['Отчество'])add(p['Отчество'],14,anc?600:500,ink);
       if(life(p))add(life(p),13,400,soft);if(p['Место рождения']&&y<114)add(place(p['Место рождения']),13,400,soft);if(p['Кратко']&&y<114)add(p['Кратко'],13,400,soft);
-      if(k.kin)wrap(k.kin,`700 12.5px ${fam}`,nA?w-58:w,1).forEach(l=>o+=T(14,CH-11,l,12.5,700,me?'#fff':BR[k.b]))}
-    if(nA)o+=T(CW-14,CH-11,'архив '+nA,12,600,me?'#fff':BR[k.b],'text-anchor="end"');if(me)o+='</g>';o+='</g>'});
+      if(k.kin)wrap(k.kin,`700 12.5px ${fam}`,nA?w-58:w,1).forEach(l=>o+=T(14,CH-32,l,12.5,700,me?'#fff':BR[k.b]));const pc=filled(p).pct,t0='Заполнено '+pc+'%',tw=W(t0,'600 11.5px')+10,bw=w-tw;o+=T(14,CH-11,t0,11.5,600,soft)+`<rect x="${14+tw}" y="${CH-18}" width="${bw}" height="6" rx="3" fill="${me?'#fff':'#3B2A21'}" opacity="${me?.3:.12}"/>`+(pc?`<rect x="${14+tw}" y="${CH-18}" width="${Math.max(6,bw*pc/100)}" height="6" rx="3" fill="${me?'#fff':BR[k.b]}"/>`:'')}
+    if(nA)o+=T(CW-14,ok?CH-32:CH-11,'архив '+nA,12,600,me?'#fff':BR[k.b],'text-anchor="end"');if(me)o+='</g>';o+='</g>'});
   return o+'</svg>'
 }
 const FAM='Nunito, system-ui, sans-serif',view=$('view'),el=()=>view.firstElementChild;
@@ -265,13 +279,13 @@ const mark=i=>{el().querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'
 const mid0=()=>{const a=el().getBoundingClientRect(),b=view.getBoundingClientRect();if(a.width<=b.width+1)view.scrollLeft+=a.left-b.left-(b.width-a.width)/2};
 function draw(keep){cur=build();view.innerHTML=svg(cur,FAM);$('mA').setAttribute('aria-pressed',mode==='a');$('mF').setAttribute('aria-pressed',mode==='f');
   setZ(keep?zoom:Math.max(VIEW&&view.clientWidth<600?.55:.28,fitZ()));if(!keep){center(cur.cards.findIndex(c=>c.path===''));mid0()}
-  const r=mode==='f'?D.people.filter(p=>!cur.placed.has(p.ID)):[];$('rest').hidden=!r.length;$('rest').innerHTML='Вне схемы<br>'+r.map(p=>`<button data-p="${esc(p.ID)}">${esc(full(p))}</button>`).join('')}
+  const r=mode==='f'?D.people.filter(p=>!cur.placed.has(p.ID)):[];hk=LIVE&&mode==='f'?halfKids():[],bt=a=>a.map(p=>`<button data-p="${esc(p.ID)}">${esc(full(p))}</button>`).join('');$('rest').hidden=!r.length&&!hk.length;$('rest').innerHTML=(r.length?'Вне схемы<br>'+bt(r):'')+(hk.length?'<div>Записан один родитель, проверь второго<br>'+bt(hk)+'</div>':'')}
 function stat(){renum();const m=mode;mode='a';const b=build().cards.filter(c=>c.path.length<=3);mode=m;
   $('stat').innerHTML=`До прадедов заполнено <b>${b.filter(c=>named(c.p)).length}</b> из ${b.length} · людей всего <b>${D.people.filter(named).length}</b>`+(LIVE||VIEW?'':' · копия от '+esc(raw.updated));
   $('pl').innerHTML=D.places.map(l=>`<option value="${esc(l.now||l.then)}">`).join('')}
 function refresh(x){const l=view.scrollLeft,t=view.scrollTop,z=zoom;ingest(x);stat();draw(1);setZ(z);view.scrollLeft=l;view.scrollTop=t;if(who1?.p)who1.p=P.get(who1.p.ID);else if(who1?.path!=null)who1.p=cur.cards.find(c=>c.path===who1.path)?.p;sel();
   srv('dailyBackup').catch(()=>{})}
-const say=(t,sec=6)=>{clearTimeout(say.t);$('msg').textContent=t;$('msg').hidden=!t;if(t&&sec)say.t=setTimeout(()=>say(''),sec*1000)};
+const say=(t,sec=6)=>{if(VIEW)t=t.replace(/\b/,'').replace(/(Нажми|нажми|разреши|попробуй|Попробуй|Проверь|проверь|Подключи)(?![а-я])/g,'$1те');clearTimeout(say.t);$('msg').textContent=t;$('msg').hidden=!t;if(t&&sec)say.t=setTimeout(()=>say(''),sec*1000)};
 $('msg').onclick=()=>say('');
 
 // КАРТОЧКА
@@ -294,6 +308,9 @@ async function mini(f){let b;try{b=await createImageBitmap(f)}catch{throw Error(
   const c=document.createElement('canvas'),m=Math.min(b.width,b.height),x=(b.width-m)/2,y=(b.height-m)*.25;let z=260,q=.85,u;do{c.width=c.height=z;c.getContext('2d').drawImage(b,x,y,m,m,0,0,z,z);u=c.toDataURL('image/jpeg',q);if(q>.6)q-=.1;else z=z*.8|0}while(u.length>42000);return u}
 async function setPhoto(f){const id=who1?.p?.ID;if(!id||!await leave())return;say('Сохраняю фото…',0);try{const photo=f?{img:await mini(f),line:await up(f,id)}:{img:'',line:''};refresh(await srv('applyList',[{id,photo}],rid()));if(who1?.p?.ID===id)info();say(f?'Фото на карточке.':'Фото убрано с карточки. Файл остался в папке на Диске.')}catch(e){say('Фото не сохранилось: '+e.message,12)}}
 $('body').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;if(b.dataset.ph==='set')$('phf').click();else if(b.dataset.ph==='del')setPhoto(null);else{const p=who1.p,[u,n]=p['Фото'].split(' | '),id=(u.match(/\/d\/([\w-]+)/)||[])[1];if(LIVE&&id){shots=[{id,name:n||full(p)}];si=0;shot(0)}else{shots=[];$('bi').src=PH.get(p.ID);$('bn').textContent=full(p);$('bp').hidden=$('bx').hidden=true}$('big').showModal()}});
+$('body').addEventListener('click',e=>{const b=e.target.closest('[data-miss]');if(!b||!LIVE)return;const k=b.dataset.miss,p=who1.p;if(k==='f'){$('phf').click();return}
+  if(k==='F'||k==='M'){const pt=[...pathOf()].find(x=>x[0]===p.ID)?.[1];if(pt!=null){const i=cur.cards.findIndex(c=>c.path===pt+(k==='F'?'f':'m'));if(i>=0){const c=cur.cards[i];show(c.p,c).then(()=>center(i));return}}$('t').value=(k==='F'?'Отец: ':'Мать: ');grow();$('t').focus();say('Расскажи помощнику, кто это: он добавит '+(k==='F'?'отца.':'мать.'));return}
+  personForm('edit');setTimeout(()=>{const i=$('pf')?.querySelector(`[data-c="${b.dataset.mc}"]`);if(i){const d=i.closest('details');if(d)d.open=true;i.scrollIntoView({block:'center'});i.focus()}},30)});
 $('body').addEventListener('change',e=>{if(e.target.id==='phf'&&e.target.files[0])setPhoto(e.target.files[0])});
 function info(){const p=who1.p,path=who1.path;
   const row=(a,v)=>v?`<div><dt>${esc(a)}</dt><dd>${v}</dd></div>`:'';
@@ -304,8 +321,10 @@ function info(){const p=who1.p,path=who1.path;
   if(p&&named(p)){const so=soc(p['Соцсети']);h=`<div class="ava">${im?`<button data-ph="open" aria-label="Открыть фото"><img src="${im}" alt="${esc(full(p))}"></button>`:`<svg viewBox="0 0 40 40" aria-hidden="true">${face(sx||'м',col,'#fff')}</svg>`}<div>${LIVE?`<div class="row"><button data-ph="set">${im?'Сменить фото':'Добавить фото'}</button>${im?'<button data-ph="del">Убрать фото</button>':''}</div><input id="phf" type="file" accept="image/*" hidden>`:''}${so.length?`<div class="row soc">${so.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(site(u))}</a>`).join('')}</div>`:''}</div></div>`}
   if(!named(p))h=`<p class="note" style="margin:16px 0">Записи ещё нет.${LIVE?' Заполни сам или расскажи помощнику внизу.':''}</p>${LIVE?'<button class="main" data-e="edit">Заполнить</button>':''}`;
   else if(LIVE)h+='<div class="row" style="margin-top:16px"><button class="main" data-e="edit">Изменить</button><button data-e="sibling">+ брат или сестра</button><button data-e="child">+ ребёнок</button><button data-e="spouse">+ супруг</button><button data-rm>Убрать</button></div>';
-  else if(VIEW&&!dead(p))h+='<p class="note" style="margin:16px 0">О живых людях здесь показаны только имя и место в древе.</p>';
-  if(LIVE&&p&&named(p)){const one=['Отец','Мать'].map(c=>p[c]).filter(x=>P.has(x)),m=one.length===1?mates(one[0]).filter(x=>x!==p.ID):[];if(m.length)h+=`<div class="row" style="margin-top:16px"><span class="note">Записан один родитель.</span>${m.map(x=>`<button data-p2="${esc(x)}">+ ${sexOf(P.get(x))==='м'?'отец':'мать'}: ${esc(P.get(x)['Имя']||full(P.get(x)))}</button>`).join('')}</div>`}
+  else if(VIEW&&!dead(p))h+='<p class="note" style="margin:16px 0">О живых людях здесь показаны только имя, фото и место в древе.</p>';
+  if(p&&named(p)){const q=filled(p),act=LIVE||VIEW&&!$('dock').hidden;h+=`<div class="fill"><b>Заполнено ${q.pct}%</b><i><i style="width:${q.pct}%"></i></i>${q.miss.length?`<p class="note">${act?'Чтобы было 100%, добавьте:'.replace('добавьте',LIVE?'добавь':'добавьте'):'Не хватает:'}</p><div class="row" style="margin-top:8px">${q.miss.map(([k,n,w,c])=>act?`<button ${LIVE?`data-miss="${k}" data-mc="${c}"`:`data-g="${esc('Напишите: '+n.toLowerCase()+'. '+(k==='f'?'Фото добавьте через плюс.':'Можно и голосом.'))}"`}>${esc(n)} +${w}%</button>`:`<span class="note">${esc(n)}</span>`).join('')}</div>`:'<p class="note">Все основные сведения есть.</p>'}</div>`}
+  if(VIEW&&!$('dock').hidden)h+=named(p)?'<div class="row" style="margin-top:16px"><button class="main" data-g="">Дополнить сведения</button></div>':path?'<button class="main" data-g="Напишите или проговорите, кто это и что вы о нём знаете.">Я знаю, кто это</button>':'';
+  if(LIVE&&p&&named(p)){const m=halfKids().includes(p)?mates(['Отец','Мать'].map(c=>p[c]).find(x=>P.has(x))).filter(x=>x!==p.ID):[];if(m.length)h+=`<div class="row" style="margin-top:16px"><span class="note">Записан один родитель.</span>${m.map(x=>`<button data-p2="${esc(x)}">+ ${sexOf(P.get(x))==='м'?'отец':'мать'}: ${esc(P.get(x)['Имя']||full(P.get(x)))}</button>`).join('')}<button data-p2="-">Второй родитель другой</button></div>`}
   if(p){for(const[t,x]of[['Родители',[p['Отец'],p['Мать']].map(who).join('')],['Дети',kids(p.ID).map(i=>who(i)+'</li>').join('')]])if(x)h+=`<h3>${t}</h3><ul>${x}</ul>`;
     const un=D.unions.filter(u=>u.a===p.ID||u.b===p.ID);if(un.length)h+='<h3>Союзы</h3><ul>'+un.map(u=>(who(u.a===p.ID?u.b:u.a)||'<li>')+' '+esc([u.kind,u.date,u.acc,u.style,place(u.place),u.end&&'до '+u.end,u.why,u.note].filter(Boolean).join(', '))+'</li>').join('')+'</ul>';
     const li=D.links.filter(l=>(l.child===p.ID||l.parent===p.ID)&&l.kind!=='родной');if(li.length)h+='<h3>Другие связи</h3><ul>'+li.map(l=>who(l.child===p.ID?l.parent:l.child)+' '+esc([l.child===p.ID?l.role:'ребёнок',l.kind,l.note].filter(Boolean).join(', '))+'</li>').join('')+'</ul>';
@@ -335,6 +354,7 @@ function personForm(kind){const base=who1,p=kind==='edit'?base.p:null,path=base.
   const solo=kind==='edit'&&p&&['Отец','Мать'].map(c=>p[c]).filter(x=>P.has(x)),sp=kind==='child'?spouses(base.p.ID):solo?.length===1?mates(solo[0]):[],own=kind==='spouse'?lone(base.p.ID):[];let sent='';
   const M=['Фамилия','Имя','Отчество','Пол','Дата рождения','Место рождения','Жив(а)','Дата смерти','Кратко','Достоверность','Кто сообщил'],R=COL.people.filter(c=>!AUTO.includes(c)&&!M.includes(c)&&!['Фото','Соцсети'].includes(c)),sl=soc(p?.['Соцсети']),SI=COL.people.indexOf('Соцсети');was['Соцсети']=p?.['Соцсети']||'';
   $('body').innerHTML=`<h3 class="row">${TITLE[kind]}<span id="pm" class="note" role="status">сохраняется само</span></h3><form id="pf">${sp.length?`<label>Второй родитель<select id="p2"><option value="">не указан</option>${sp.map(s=>`<option value="${esc(s)}"${sp.length===1&&kind==='child'?' selected':''}>${esc(full(P.get(s)))}</option>`).join('')}</select></label>`:''}${own.length?`<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="own" checked style="width:20px;min-height:20px;height:20px;flex:none;accent-color:var(--g)"><span>Общие дети: ${esc(own.map(k=>P.get(k)['Имя']||full(P.get(k))).join(', '))}</span></label>`:''}<div class="two">${M.map(fld).join('')}</div><div id="sl" style="display:grid;gap:8px"><label>Соцсети, до 5 ссылок</label>${[0,1,2,3,4].map(i=>`<input inputmode="url" data-s aria-label="Ссылка ${i+1}" placeholder="https://…" value="${esc(sl[i]||'')}"${i>Math.max(0,sl.length-1)?' hidden':''}>`).join('')}<button type="button" id="sm5" class="txt"${sl.length>4?' hidden':''}>+ ещё ссылка</button><input type="hidden" data-c="${SI}" value="${esc(was['Соцсети'])}"></div><details><summary>Ещё поля</summary><div class="two">${R.map(fld).join('')}</div></details><div class="row"><button class="main">Готово</button></div></form>`;
+  if(p)for(const x of filled(p).miss){const l=$('pf').querySelector(`[data-c="${x[3]}"]`)?.closest('label');if(l&&x[3]<31)l.classList.add('miss')}
   const f=$('pf'),LS=[...f.querySelectorAll('[data-s]')];LS.forEach(i=>i.addEventListener('input',()=>{const a=LS.map(x=>x.value.trim()).filter(Boolean),ok=soc(a.join(' '));f.querySelector(`[data-c="${SI}"]`).value=ok.join('; ')}));
   $('sm5').onclick=()=>{const n=LS.find(x=>x.hidden);if(n){n.hidden=false;n.focus()}$('sm5').hidden=!LS.some(x=>x.hidden)};
   const pm=(t,e)=>{if($('pm')){$('pm').textContent=t;$('pm').classList.toggle('err',!!e)}};
@@ -347,7 +367,7 @@ function personForm(kind){const base=who1,p=kind==='edit'?base.p:null,path=base.
   f.onsubmit=async e=>{e.preventDefault();if(!id&&!f.querySelector('[data-c="1"]').value.trim()&&!f.querySelector('[data-c="2"]').value.trim()){pm('Напиши хотя бы фамилию или имя.',1);return}
     const b=f.querySelector('.main');b.disabled=true;if(await flush()){if(kind!=='edit'&&mode==='a'){mode='f';draw(1)}id?byId(id):show(base.p,cur.cards.find(c=>c.path===path))}b.disabled=false};
   f.querySelector('input,select').focus()}
-$('body').addEventListener('click',async e=>{const b=e.target.closest('[data-p2]');if(!b)return;b.disabled=true;const id=who1.p.ID;try{refresh(await srv('applyList',[{id,parents:[b.dataset.p2]}],rid()));byId(id);say('Второй родитель записан.')}catch(x){b.disabled=false;say(x.message||String(x))}});
+$('body').addEventListener('click',async e=>{const b=e.target.closest('[data-p2]');if(!b)return;b.disabled=true;const id=who1.p.ID;try{refresh(await srv('applyList',[b.dataset.p2==='-'?{id,single:true}:{id,parents:[b.dataset.p2]}],rid()));byId(id);say(b.dataset.p2==='-'?'Понял, больше не спрашиваю.':'Второй родитель записан.')}catch(x){b.disabled=false;say(x.message||String(x))}});
 $('body').addEventListener('click',async e=>{const x=e.target.closest('[data-rm]');if(x){if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Точно убрать?';x.classList.add('err');return}x.disabled=true;try{const d=await srv('applyList',[{id:who1.p.ID,remove:true}],rid()),dir=who1.path!=null;refresh(d);say('Убрано. Сведения остались в таблице, лист «Убранные люди».');if(dir){const k=cur.cards.find(c=>c.path===who1.path);show(k.p,k)}else close()}catch(z){say('Не получилось: '+z.message)}return}const b=e.target.closest('[data-e]');if(b)return personForm(b.dataset.e);const q=e.target.closest('[data-p]');if(q)byId(q.dataset.p)});
 
 // АРХИВ: лист «Архив» и папка 03_Фото_и_документы
@@ -419,7 +439,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('hits').hi
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()});
 
 // ПОМОЩНИК ИИ
-let A={on:false},talk=[],pend=[],plan=null;
+let sendView=()=>{},A={on:false},talk=[],pend=[],plan=null;
 const FIELDS=COL.people.filter(c=>!AUTO.includes(c)&&!['Подробная карточка','Фото','Источники'].includes(c));
 const str={type:'STRING'},SCHEMA={type:'OBJECT',properties:{reply:str,transcript:str,people:{type:'ARRAY',items:{type:'OBJECT',properties:{key:str,target:str,relation:{type:'STRING',enum:['self','child','sibling','spouse','remove']},fields:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING',enum:FIELDS},value:str,mode:{type:'STRING',enum:['add','correct','clear']}},required:['name','value','mode']}},parent2:str,photo:{type:'INTEGER'}},required:['key','target','relation','fields','parent2']}},
   archive:{type:'ARRAY',items:{type:'OBJECT',properties:{action:{type:'STRING',enum:['add','edit','hide']},id:str,target:str,title:str,text:str,source:str,files:{type:'ARRAY',items:{type:'INTEGER'}}},required:['action','id','target','title','text','source','files']}}},required:['reply','transcript','people','archive']};
@@ -523,11 +543,12 @@ async function hear(chunks,type){const out=[];let fs=[];$('mic').disabled=true;s
     for(let k=0;k<c;k++){const x=b.getChannelData(k);for(let i=0;i<x.length;i++)m[i]+=x[i]/c}for(const x of m)if(Math.abs(x)>top)top=Math.abs(x);
     if(top<.004){say('Микрофон ничего не услышал. Проверь, какой микрофон выбран в браузере и на компьютере.',12);return}
     for(let i=0,k=1;i<m.length;i+=16000*240,k++)fs.push(wav(m.subarray(i,i+16000*240),`Голос ${k}.wav`));
+    if(VIEW){pend.push(...fs);fs=[];chips();say('Запись прикреплена, можно отправлять.');out.push('');return true}
     const names=D.people.filter(named).map(full).slice(0,80).join(', ');
     while(fs.length){const t=(await askAI({contents:[{role:'user',parts:[{inline_data:{mime_type:'audio/wav',data:await b64(fs[0])}},{text:'Запиши речь из аудио текстом, слово в слово, на том языке, на котором говорят (русский или украинский, возможно вперемешку). Не переводи, не отвечай, не пересказывай, не исправляй смысл и оговорки. Расставь знаки препинания, убери только «э-э» и «м-м». Тема: родственники, имена, даты, сёла. '+(names?'Имена, которые могут встретиться: '+names+'. ':'')+'Верни только текст. Если речи нет, верни ровно: [нет речи]'}]}],generationConfig:{temperature:0}})).trim();if(!/^\[нет речи\]/.test(t))out.push(t);fs.shift()}
     say(out.length?'Проверь текст и нажми «Отправить»':'Речи не слышно. Попробуй ещё раз.',5)
   }catch(x){if(fs.length){pend.push(...fs);chips()}const[t,k]=/AI:/.test(x.message)?aiErr(x):['Не получилось распознать запись: '+x.message];say(t+(fs.length?' Запись не пропала: она прикреплена к сообщению, можно отправить её так.':''),15)}
-  finally{$('mic').disabled=false;if(out.length){const o=$('t').value.trim();$('t').value=(o?o+' ':'')+out.join(' ');$('t').dispatchEvent(new Event('input'))}$('t').focus()}return out.length>0}
+  finally{$('mic').disabled=false;if(out.join('')){const o=$('t').value.trim();$('t').value=(o?o+' ':'')+out.join(' ');$('t').dispatchEvent(new Event('input'))}$('t').focus()}return out.length>0}
 // Микрофон включает страница-оболочка (HOST), внутри которой открыто приложение: текст бежит прямо в строке ввода
 let host=null,base0='',sendAfter=false;const bars=Array(48).fill(0);
 const drawBars=(v,sec)=>{bars.push(v);bars.shift();$('wave').innerHTML=bars.map(x=>`<i style="height:${Math.round(4+Math.min(1,Math.sqrt(x)*1.3)*24)}px"></i>`).join('')+`<b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>`};
@@ -542,14 +563,14 @@ addEventListener('message',e=>{const d=e.data;if(e.source!==top||e.origin!==HOST
   else if(d.drevo==='err'){recUI(false);sendAfter=false;say(d.name==='NotAllowedError'?'Микрофон не разрешён. Нажми на значок слева от адреса, разреши микрофон и попробуй ещё раз. На Mac проверь: Системные настройки, Конфиденциальность, Микрофон.':d.name==='NotFoundError'?'Микрофон не найден. Подключи его и попробуй ещё раз.':'Запись не началась: '+d.name,18)}});
 // чужой сайт не должен показывать древо внутри себя
 const outer=[...(location.ancestorOrigins||[])].pop();if(LIVE&&outer&&outer!==HOST&&outer!=='https://script.google.com'){document.body.textContent='Открой древо по основной ссылке.';throw Error('чужая рамка')}
-if(LIVE&&top!==window)top.postMessage({drevo:'hello'},'*');
+if((LIVE||VIEW)&&top!==window)top.postMessage({drevo:'hello'},'*');
 $('mic').onclick=()=>{if(rec){top.postMessage({drevo:'stop'},HOST);return}if(!A.on){settings();return}
   if(!host){say('Голос работает по основной ссылке: '+HOST.replace('https://','')+'/drevo',15);return}
   base0=$('t').value.trim();sendAfter=false;recUI(true);top.postMessage({drevo:'start',lang:'ru-RU'},HOST)};
 const grow=()=>{$('t').style.height='auto';$('t').style.height=$('t').scrollHeight+'px'};$('t').addEventListener('input',()=>{grow();try{localStorage.setItem('ask',$('t').value)}catch{}});
 $('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}});
 $('fold').onclick=()=>{$('log').hidden=!$('log').hidden;$('fold').textContent=$('log').hidden?'Показать ответ':'Свернуть'};
-$('ask').addEventListener('submit',async e=>{e.preventDefault();const t=$('t').value.trim(),fs=pend.slice();if($('send').disabled)return;if(rec){sendAfter=true;top.postMessage({drevo:'stop'},HOST);return}if(!A.on){settings();return}if(!t&&!fs.length)return;
+$('ask').addEventListener('submit',async e=>{e.preventDefault();const t=$('t').value.trim(),fs=pend.slice();if($('send').disabled)return;if(rec){sendAfter=true;top.postMessage({drevo:'stop'},HOST);return}if(VIEW){if(t||fs.length)sendView(t,fs);return}if(!A.on){settings();return}if(!t&&!fs.length)return;
   if(fs.reduce((a,f)=>a+f.size,0)>14*1048576){say('За один раз помощнику можно отправить до 14 МБ. Большие файлы добавь через карточку, вкладка «Архив».',9);return}
   $('send').disabled=true;bubble('u',[t,fs.map(f=>f.name).join(', ')].filter(Boolean).join('\n'));const w=bubble('a','Думаю…');$('t').value='';grow();pend=[];chips();
   if(plan){plan.querySelectorAll('button').forEach(b=>b.remove());plan=null}
@@ -565,11 +586,42 @@ const days=()=>A.paid?Math.floor((Date.now()-new Date(A.paid+'T12:00'))/864e5):0
 function aiShow(x){A=x;$('ss').textContent=A.on?`Подключён (${A.model}). Последнее пополнение: ${A.paid.split('-').reverse().join('.')}.`:'Пока не подключён. Нужен ключ Gemini, это 3 шага.';$('so').hidden=$('sp').hidden=!A.on;$('t').placeholder=A.on?'Расскажи о человеке. Например: заполняем 2-3…':'Сначала подключи ИИ: нажми «Отправить»';
   if(A.on&&days()>305)say('Скоро год с пополнения Gemini: остаток предоплаты может сгореть. Меню, «Помощник ИИ: настройка».',15)}
 function settings(){menu(0);$('sm').textContent='';$('set').showModal()}
-$('aiB').onclick=settings;$('sx').onclick=()=>$('set').close();
+$('aiB').onclick=settings;
+{const show=t=>{$('tgs').textContent=!t.on?'Бот ещё не подключён.':!t.chat?'Ключ принят. Осталось открыть бота и нажать Start.':'Работает, бот @'+t.bot+'.'+(t.wait?' Ждут отправки: '+t.wait+'.':'');$('tgm').textContent=t.err?'Телеграм сообщает: '+t.err:'';
+  $('tgo').hidden=$('tgl').hidden=$('tgc').hidden=t.on;$('tga').hidden=$('tgr').hidden=!t.on||t.chat;$('tgx').hidden=!t.on;if(/^https:\/\/t\.me\//.test(t.link))$('tga').href=t.link};
+const go=async(b,f)=>{b.disabled=true;$('tgm').textContent='';try{show(await f())}catch(e){$('tgm').textContent=e.message}b.disabled=false};
+$('tgB').onclick=()=>{menu(0);$('tgs').textContent='Проверяю…';$('tg').showModal();go($('tgr'),()=>srv('tgState'))};$('tgz').onclick=()=>$('tg').close();$('tgr').onclick=()=>go($('tgr'),()=>srv('tgState'));
+$('tgx').onclick=()=>go($('tgx'),()=>srv('tgOff'));$('tgf').onsubmit=e=>{e.preventDefault();const k=$('tgk').value.trim();if(!k){$('tgm').textContent='Вставь ключ.';return}go($('tgc'),async()=>{const t=await srv('tgSetKey',k);$('tgk').value='';return t})}}
+$('sx').onclick=()=>$('set').close();
 const act=async(b,f)=>{b.disabled=true;$('sm').textContent='Проверяю…';$('sm').classList.remove('err');try{aiShow(await f());$('sm').textContent='Готово.'}catch(e){$('sm').textContent=aiErr(e)[0];$('sm').classList.add('err')}b.disabled=false};
 $('sf').onsubmit=e=>{e.preventDefault();const k=$('sk').value.trim();if(!k){$('sm').textContent='Вставь ключ.';return}act(e.submitter||$('sx'),async()=>{const r=await srv('aiSetKey',k);$('sk').value='';return r})};
 $('sp').onclick=()=>act($('sp'),()=>srv('aiPaid'));$('so').onclick=()=>act($('so'),()=>srv('aiOff'));
 
+// РОДСТВЕННИКИ: сообщение уходит заявкой, в древо сама страница ничего не пишет
+const RELATIVES=()=>{
+if(VIEW){A={on:true};const dlg=$('fam'),box=$('fmb');let me={},key='';try{me=JSON.parse(localStorage.getItem('drevoMe')||'{}')}catch{}
+$('t').placeholder='Напишите о себе или о родственнике…';$('meB').hidden=!/^https:/.test(GATE);
+const hint=t=>{$('hintT').textContent=t;$('hint').hidden=!t};$('hintX').onclick=()=>hint('');$('t').addEventListener('input',()=>{if($('t').value)hint('')});$('mic').addEventListener('click',()=>hint(''));$('att').addEventListener('click',()=>hint(''));$('view').addEventListener('pointerdown',()=>hint(''));new MutationObserver(()=>{if(!$('panel').hidden&&innerWidth<1000){hint('');say('')}}).observe($('panel'),{attributes:true,attributeFilter:['hidden']});
+const whoAmI=()=>new Promise(ok=>{box.innerHTML=`<h2 id="fmh">Кто вы?</h2><p class="note">Чтобы Роман понял, от кого сведения.</p><form id="ff" novalidate><div class="two"><label>Имя *<input name="n" maxlength="60" autocomplete="given-name" value="${esc(me.name||'')}"></label><label>Фамилия *<input name="l" maxlength="60" autocomplete="family-name" value="${esc(me.last||'')}"></label></div><label>Кем приходитесь семье *<input name="w" maxlength="160" placeholder="Например: сын Людмилы Ивановны" value="${esc(me.who||'')}"></label><label>Телефон или Телеграм, если захотите<input name="c" maxlength="80" value="${esc(me.tel||'')}"></label><label class="ck"><input type="checkbox" name="ok"${me.ok?' checked':''}><span>Согласен передать сведения и фото Роману Кобцу. После подтверждения имена и фото увидят все, у кого есть ссылка на древо.</span></label><label class="trap" aria-hidden="true">Не заполняйте<input name="trap" tabindex="-1" autocomplete="off"></label><p id="fe" class="err" role="alert"></p><div class="row"><button class="main">Продолжить</button><button type="button" data-w="x">Отмена</button></div></form>`;
+  let done=false;dlg.addEventListener('close',()=>ok(done),{once:true});const f=$('ff'),v=n=>f.elements[n].value.trim();
+  f.onsubmit=e=>{e.preventDefault();const m=[['n','Напишите имя.'],['l','Напишите фамилию.'],['w','Напишите, кем вы приходитесь семье.']].find(x=>!v(x[0]));if(m){$('fe').textContent=m[1];f.elements[m[0]].focus();return}if(!f.elements.ok.checked){$('fe').textContent='Поставьте галочку согласия.';return}
+    me={name:v('n'),last:v('l'),who:v('w'),tel:v('c'),ok:1,trap:v('trap')};try{localStorage.setItem('drevoMe',JSON.stringify(me))}catch{}done=true;dlg.close()};dlg.showModal()});
+box.addEventListener('click',e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;dlg.close()});
+$('meB').onclick=()=>{menu(0);whoAmI()};
+const shrink=async x=>{const b=await createImageBitmap(x),c=document.createElement('canvas');let z=Math.min(1,1800/Math.max(b.width,b.height)),q=.88,u;do{c.width=Math.max(1,b.width*z|0);c.height=Math.max(1,b.height*z|0);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);q-=.1;z*=.9}while(u.length>2600000);return u};
+sendView=async(t,fs)=>{if(fs.length>8){say('За один раз можно отправить до 8 файлов.');return}if(!me.ok&&!await whoAmI())return;hint('');
+  $('send').disabled=true;const w1=who1&&!$('panel').hidden?who1:null;bubble('u',[t,fs.map(f=>f.name).join(', ')].filter(Boolean).join('\n'));const w=bubble('a','Отправляю…');
+  try{const files=[];let n=0;for(const f of fs){let o;if(/^image/.test(typeOf(f))){try{o={name:f.name.replace(/\.\w+$/,'')+'.jpg',type:'image/jpeg',b64:(await shrink(f)).split(',')[1],img:await mini(f)}}catch{throw Error('Фото «'+f.name+'» не открылось. Сохраните его как JPG и приложите снова.')}}else o={name:f.name,type:typeOf(f),b64:await b64(f)};n+=o.b64.length;files.push(o)}
+    if(n>32e6)throw Error('Файлы слишком большие. Отправьте их по частям.');
+    const body=JSON.stringify({rid:key||(key=rid()),from:me,trap:me.trap||'',text:t,files,about:w1?w1.p?.ID||(w1.path?'slot-'+w1.path:''):'',nums:Object.fromEntries(NUM)});
+    let j;try{const r=await fetch(GATE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,credentials:'omit'});j=await r.json()}catch{throw Error('Не отправилось. Проверьте интернет и нажмите «Отправить» ещё раз, всё сохранилось.')}
+    if(!j.ok)throw Error(j.error);key='';$('t').value='';grow();pend=[];chips();try{localStorage.removeItem('ask')}catch{}
+    w.textContent='Спасибо, '+me.name+'! Сведения отправлены. Они появятся в древе, когда их подтвердит владелец, Роман Кобец.'}
+  catch(x){w.textContent=x.message;w.classList.add('err')}$('send').disabled=false;$('log').scrollTop=1e9};
+$('body').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(innerWidth<1000)$('panel').scrollTop=1e9;hint(b.dataset.g||'Напишите или проговорите, что знаете об этом человеке. Фото добавьте через плюс.');$('t').focus()});
+try{$('t').value=localStorage.getItem('ask')||'';grow()}catch{}
+if(/^https:/.test(GATE))hint('Хотите внести информацию? Напишите или проговорите здесь.')}
+};
 // PDF, КОПИЯ, СТАРТ
 async function makePdf(){
   const s=svg(cur,'Arial, sans-serif'),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await im.decode();
@@ -587,10 +639,10 @@ async function makePdf(){
   return new Blob(parts,{type:'application/pdf'})}
 window.makePdf=makePdf;
 $('pdf').onclick=async()=>{menu(0);say('Готовлю PDF…',0);try{const a=document.createElement('a');a.href=URL.createObjectURL(await makePdf());a.download='Родовое_древо.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('PDF готов, он в загрузках.')}catch{say('PDF не получился, попробуй ещё раз.')}};
-const start=d=>{ingest(d);$('dock').hidden=!LIVE;stat();draw();document.fonts?.ready.then(()=>{if($('panel').hidden)draw()});if(/^https:/.test(d.sheetUrl||'')){$('sheet').href=d.sheetUrl;$('sheet').hidden=false}};
+const start=d=>{ingest(d);$('dock').hidden=!(LIVE||VIEW&&/^https:/.test(GATE));stat();draw();document.fonts?.ready.then(()=>{if($('panel').hidden)draw()});if(/^https:/.test(d.sheetUrl||'')){$('sheet').href=d.sheetUrl;$('sheet').hidden=false}};
 document.querySelectorAll('.live').forEach(b=>b.hidden=!LIVE);
 addEventListener('beforeunload',e=>{if(flush&&$('panel').hidden===false&&/^$|Не/.test(($('pm')||$('afm')).textContent))e.preventDefault()});
-if(VIEW){document.body.classList.add('view');start(window.DREVO);$('all').hidden=true;say(matchMedia('(pointer:coarse)').matches?'Размер меняй двумя пальцами':'',4)}
+if(VIEW){document.body.classList.add('view');start(window.DREVO);$('all').hidden=true;say(matchMedia('(pointer:coarse)').matches?'Размер меняйте двумя пальцами':'',4);RELATIVES()}
 else if(SNAP){start(SNAP);say('Это копия только для просмотра.')}
 else if(LIVE){const up=()=>{if(top!==window)top.postMessage({drevo:'ready'},'*')};srv('load').then(d=>{start(d);say(d.pub?'Открытая версия для других не обновилась: '+d.pub:'',15);up()},e=>{say('Реестр не открылся: '+e.message,0);up()});srv('aiState').then(aiShow,()=>{});try{$('t').value=localStorage.getItem('ask')||'';grow()}catch{}}
 else say('Страница открыта вне приложения, данных в ней нет.',0);
