@@ -139,7 +139,7 @@ const kin=path=>{const n=path.length,m=path[n-1]==='f';return n===0?'дочь':n
 const code=path=>path===''?'0':path.length+'-'+(parseInt(path.replace(/f/g,'0').replace(/m/g,'1'),2)+1);
 const unpath=s=>{if(s==='0')return'';const m=s.match(/^(\d+)-(\d+)$/);if(!m||+m[1]>12||+m[2]<1||+m[2]>2**m[1])return null;return(+m[2]-1).toString(2).padStart(+m[1],'0').replace(/0/g,'f').replace(/1/g,'m')};
 const codeOf=c=>c.path!=null?code(c.path):c.p?'№'+(+c.p.ID.slice(1)):'';
-const GEN=g=>['дочь','родители','бабушки и дедушки','прадеды и прабабушки'][g]||'пра'.repeat(g-2)+'деды и '+'пра'.repeat(g-2)+'бабушки';
+const GEN=g=>g<0?'младшие поколения':['дочь','родители','бабушки и дедушки','прадеды и прабабушки'][g]||'пра'.repeat(g-2)+'деды и '+'пра'.repeat(g-2)+'бабушки';
 const side=path=>path.length<2?0:(path[0]==='f'?1:3)+(path[1]==='f'?0:1);
 const HEAD=['','дед по отцу','бабушка по отцу','дед по матери','бабушка по матери'];
 const pathOf=()=>{const m=new Map(),go=(id,p)=>{if(!P.has(id)||p.length>40)return;if(!m.has(id))m.set(id,p);go(P.get(id)['Отец'],p+'f');go(P.get(id)['Мать'],p+'m')};if(root)go(root.ID,'');return m};
@@ -148,47 +148,66 @@ const pathOf=()=>{const m=new Map(),go=(id,p)=>{if(!P.has(id)||p.length>40)retur
 const CW=176,CH=136,LW=132,GAP=20,U=CW+GAP,RG=60,RH=CH+RG,TOPY=52;
 let mode='a',zoom=1,cur;
 const mine=(a,p,path)=>p&&a.person===p.ID||path!=null&&a.person==='slot-'+path;
+// Раскладка по контуру: у каждого блока помним край в каждом поколении, соседние блоки раздвигаем ровно настолько, чтобы никто ни на кого не наехал
+const ONE=()=>({c:[],f:[],e:new Map()});
+const put1=(b,x,g,o)=>{b.c.push({x,g,...o});const e=b.e.get(g);b.e.set(g,e?[Math.min(e[0],x-U/2),Math.max(e[1],x+U/2)]:[x-U/2,x+U/2]);return b};
+const move=(b,d)=>{b.c.forEach(c=>c.x+=d);b.f.forEach(f=>{f.up=f.up.map(u=>({...u,x:u.x+d}));f.dn=f.dn.map(u=>({...u,x:u.x+d}))});b.e.forEach(e=>{e[0]+=d;e[1]+=d});if(b.x!=null)b.x+=d;(b.h||[]).forEach(h=>h[0]+=d);return b};
+const room=(a,b)=>{let d=-Infinity;for(const[g,e]of b.e)if(a.e.has(g))d=Math.max(d,a.e.get(g)[1]-e[0]);return d}; // насколько сдвинуть b вправо, чтобы он встал правее a
+const join=(a,b)=>{a.c.push(...b.c);a.f.push(...b.f);(a.h??=[]).push(...(b.h||[]));for(const[g,e]of b.e){const q=a.e.get(g);a.e.set(g,q?[Math.min(q[0],e[0]),Math.max(q[1],e[1])]:[...e])}return a};
 function build(){
-  const placed=new Set(),cards=[],lines=[],heads=[];
+  const placed=new Set(),A='Отец',B='Мать';
   const node=(id,path)=>{const p=P.get(id),n={p,path,gen:path.length};if(p)placed.add(id);
-    const f=p&&P.has(p['Отец'])?p['Отец']:'',m=p&&P.has(p['Мать'])?p['Мать']:'';
+    const f=p&&P.has(p[A])?p[A]:'',m=p&&P.has(p[B])?p[B]:'';
     if(n.gen<3||((f||m)&&n.gen<40)){n.f=node(f,path+'f');n.m=node(m,path+'m')}return n};
   const top=node(root?.ID,'');
-  const desc=id=>{placed.add(id);const sp=spouses(id).filter(s=>!placed.has(s));sp.forEach(s=>placed.add(s));
-    const ch=kids(id).filter(k=>!placed.has(k)).map(desc);return{p:P.get(id),sp,ch,w:Math.max((1+sp.length)*U,ch.reduce((a,c)=>a+c.w,0))}};
-  const size=n=>{n.sib=[];if(mode==='f'&&n.p){const a=n.p['Отец'],b=n.p['Мать'];
-      n.sib=[...new Set([...(P.has(a)?kids(a):[]),...(P.has(b)?kids(b):[])])].filter(k=>!placed.has(k)).map(k=>{const d=desc(k),q=d.p;d.half=q['Отец']!==a||q['Мать']!==b;return d})}
-    n.core=n.f?size(n.f)+size(n.m):U;return n.w=n.core+n.sib.reduce((a,c)=>a+c.w,0)};
-  size(top);
-  let max=3;const deep=n=>{max=Math.max(max,n.gen);if(n.f){deep(n.f);deep(n.m)}};deep(top);
-  const Y=g=>TOPY+(max-g)*RH,card=(x,g,o)=>cards.push({x:x-CW/2,y:Y(g),...o});
-  const putD=(d,x,g,b)=>{const w0=(1+d.sp.length)*U,cx=x+(d.w-w0)/2+U/2;card(cx,g,{p:d.p,b,kin:''});
-    d.sp.forEach((s,i)=>{const sx=cx+(i+1)*U;lines.push([`M${sx-U+CW/2} ${Y(g)+CH/2}H${sx-CW/2}`]);card(sx,g,{p:P.get(s),b:0,kin:'супруг или супруга'})});
-    let k=x+(d.w-d.ch.reduce((a,c)=>a+c.w,0))/2;
-    for(const c of d.ch){const kx=putD(c,k,g-1,b);k+=c.w;lines.push([`M${kx} ${Y(g-1)}V${Y(g-1)-RG/2}H${cx}V${Y(g)+CH}`])}return cx};
-  const put=(n,x)=>{const b=side(n.path),left=n.path.endsWith('f'),sw=n.w-n.core;let cx0=left?x+sw:x,sx=left?x:x+n.core;
-    if(n.f){put(n.f,cx0);put(n.m,cx0+n.f.w);n.x=(n.f.x+n.m.x)/2}else n.x=cx0+U/2;
-    const y=Y(n.gen),j=y-RG/2;
-    if(n.f)for(const q of[n.f,n.m]){const s=q.x<n.x?-1:1;lines.push([`M${n.x} ${y}V${j}H${q.x-s*10}Q${q.x} ${j} ${q.x} ${j-10}V${y-RG}`])}
-    for(const d of n.sib){const k=putD(d,sx,n.gen,b);sx+=d.w;lines.push([`M${k} ${y}V${j}H${n.x}`,d.half])}
-    card(n.x,n.gen,{p:n.p,b,path:n.path,kin:kin(n.path)});if(n.gen===2)heads.push([x+n.w/2,b,n.w])};
-  put(top,LW);
-  return{cards,lines,heads,placed,max,Y,w:top.w+LW,h:Math.max(...cards.map(c=>c.y))+CH+24}
+  // человек с супругами и всеми потомками; b.x — его середина
+  const desc=(id,g,b)=>{placed.add(id);const p=P.get(id),sp=spouses(id).filter(s=>!placed.has(s));sp.forEach(s=>placed.add(s));
+    const ks=kids(id).filter(k=>!placed.has(k));let low=null;const kx=[];
+    for(const k of ks){if(placed.has(k))continue;const d=desc(k,g-1,b);if(low){const r=room(low,d);move(d,r);join(low,d)}else low=d;kx.push([k,d]);}
+    const pts=kx.map(([k,d])=>[k,d.x]),mid=pts.length?(pts[0][1]+pts[pts.length-1][1])/2:0,me=ONE();
+    put1(me,mid,g,{p,b,kin:''});sp.forEach((s,i)=>put1(me,mid+(i+1)*U,g,{p:P.get(s),b:5,kin:'супруг или супруга',wed:1}));me.x=mid;
+    const by=new Map();for(const[k,x]of pts){const q=P.get(k),o=q[A]===id?q[B]:q[A],i=sp.indexOf(o),ux=i<0?mid:mid+(i+.5)*U;if(!by.has(ux))by.set(ux,{g:g-1,b,up:[{x:ux,wed:i>=0}],dn:[]});by.get(ux).dn.push({x})}
+    me.f.push(...by.values());if(low){low.x=null;join(me,low)}return me};
+  // предок со своими братьями и сёстрами, над ним — его родители
+  const place=n=>{const b=side(n.path),left=n.path.endsWith('f'),F=n.f&&place(n.f),M=n.m&&place(n.m);let own=put1(ONE(),0,n.gen,{p:n.p,b,path:n.path,kin:kin(n.path)});own.x=0;const sib=[];
+    if(mode==='f'&&n.p){const a=n.p[A],c=n.p[B],l=[...new Set([...(P.has(a)?kids(a):[]),...(P.has(c)?kids(c):[])])];
+      for(const k of l){if(placed.has(k))continue;const d=desc(k,n.gen,b),q=P.get(k),x=d.x,half=q[A]!==a||q[B]!==c;move(d,left?-room(d,own):room(own,d));sib.push([d.c[0],half]);d.x=null;join(own,d)}}
+    const fam={g:n.gen,b,main:1,up:[],dn:[]};let all=own;
+    if(F){move(M,room(F,M));const hi=()=>{let d=Infinity;for(const[g,e]of M.e)if(own.e.has(g))d=Math.min(d,e[0]-own.e.get(g)[1]);return d},lo=room(F,own);
+      if(lo>hi())move(M,lo-hi());move(own,Math.max(lo,Math.min(hi(),(F.x+M.x)/2)));
+      fam.up=[{x:F.x},{x:M.x}];const x=own.x;all=join(join(F,own),M);all.x=x;
+      fam.dn=[{x},...sib.map(([c,half])=>({x:c.x,half}))];all.f.push(fam)}
+    if(n.gen===2){let l=Infinity,r=-Infinity;for(const[g,e]of all.e)if(g>=2){l=Math.min(l,e[0]);r=Math.max(r,e[1])}for(let g=2;g<=40;g++)if(g<=2||all.e.has(g)||g<=4)all.e.set(g,[l,r].slice());all.h=[[(l+r)/2,b,r-l]]}
+    return all};
+  const t=place(top);let l=Infinity,r=-Infinity;for(const e of t.e.values()){l=Math.min(l,e[0]);r=Math.max(r,e[1])}move(t,LW-l);
+  // линии одного промежутка, которые накрывают друг друга, идут на разной высоте: длинные выше
+  const gs=t.c.map(c=>c.g),max=Math.max(3,...gs),min=Math.min(0,...gs),tr=new Map();
+  for(const f of t.f){const xs=[...f.up,...f.dn].map(q=>q.x);f.a=Math.min(...xs);f.z=Math.max(...xs)}
+  for(const f of t.f.sort((a,b)=>(b.z-b.a)-(a.z-a.a))){const q=tr.get(f.g)||[];tr.set(f.g,q);let k=q.findIndex(o=>o.every(w=>w.z+14<f.a||w.a-14>f.z));if(k<0)k=q.push([])-1;q[k].push(f);f.k=k}
+  const STEP=18,ys=new Map();let y=TOPY;for(let g=max;g>=min;g--){ys.set(g,y);y+=CH+RG+STEP*Math.max(0,(tr.get(g-1)?.length||1)-1)}
+  const Y=g=>ys.get(g),lines=[];
+  for(const f of t.f){const n=tr.get(f.g).length,y1=Y(f.g),y0=Y(f.g+1)+CH,h=y0+(y1-y0-STEP*(n-1))/2+STEP*f.k,R=10,mx=f.up.reduce((a,u)=>a+u.x,0)/f.up.length,o={b:f.b,main:f.main};
+    const bend=(x,ye)=>{const s=Math.sign(mx-x),r=Math.min(R,Math.abs(mx-x)),v=Math.sign(h-ye);return r<1?`M${x} ${ye}V${h}`:`M${x} ${ye}V${h-v*r}Q${x} ${h} ${x+s*r} ${h}H${mx}`};
+    for(const u of f.up)lines.push([bend(u.x,u.wed?y0-CH/2:y0),0,o]);
+    for(const d of f.dn)lines.push([bend(d.x,y1),d.half,d===f.dn[0]||!f.main?o:{b:f.b}])}
+  for(const c of t.c)if(c.wed)lines.push([`M${c.x-U+CW/2} ${Y(c.g)+CH/2}H${c.x-CW/2}`,0,{b:5}]);
+  const cards=t.c.map(({x,g,...o})=>({x:x-CW/2,y:Y(g),...o}));
+  return{cards,lines,heads:t.h||[],placed,max,min,Y,w:r-l+LW,h:Math.max(...cards.map(c=>c.y))+CH+24}
 }
 const cv=document.createElement('canvas').getContext('2d');
 const wrap=(t,font,w,n)=>{cv.font=font;const out=[];let l='';const cut=s=>{if(cv.measureText(s).width<=w)return s;while(s&&cv.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'};
   for(const x of t.split(/\s+/).filter(Boolean)){const s=l?l+' '+x:x;if(!l||cv.measureText(s).width<=w)l=s;else{out.push(l);l=x}}if(l)out.push(l);
   if(out.length>n){out[n-1]=out.slice(n-1).join(' ');out.length=n}return out.map(cut)};
 // цвета: 0 — дочь, её родители и супруги; 1–4 — ветви. BR — номер и подпись, BF — фон, BL — рамка
-const BR=['#BF4520','#2F6F9F','#8F5B05','#3A7843','#A63A66'],BF=['#FFE6D6','#DFEEF8','#FFEEC2','#E0F1DC','#FADFEA'],BL=['#EFA27F','#8FBBDA','#E5BE5C','#92C48D','#DF97B5'],BB=['','#F1F7FC','#FFF8E3','#F2F9EF','#FDF2F6'];
+const BR=['#BF4520','#2F6F9F','#8F5B05','#3A7843','#A63A66','#7A6457'],BF=['#FFE6D6','#DFEEF8','#FFEEC2','#E0F1DC','#FADFEA','#F7EFE5'],BL=['#EFA27F','#8FBBDA','#E5BE5C','#92C48D','#DF97B5','#D6C2AB'],BB=['','#F1F7FC','#FFF8E3','#F2F9EF','#FDF2F6'];
 function svg(t,fam){
   const T=(x,y,s,sz,w,f,a='')=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${f}" ${a}>${esc(s)}</text>`,mid='text-anchor="middle"';
   const W=(s,f)=>{cv.font=f+' '+fam;return cv.measureText(s).width};
   let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}" font-family="${esc(fam)}">`;
   o+=t.heads.map(([x,b,w])=>`<rect x="${x-w/2+4}" y="4" width="${w-8}" height="${t.Y(2)+CH+10}" rx="22" fill="${BB[b]}"/>`).join('');
-  for(let g=0;g<=t.max;g++){const y=t.Y(g);if(g<t.max)o+=`<path d="M16 ${y-RG/2}H${LW-24}" stroke="#E8D3BC"/>`;o+=T(16,y+26,'Колено '+g,17,800,'#3B2A21');wrap(GEN(g),`400 14px ${fam}`,LW-30,4).forEach((l,i)=>o+=T(16,y+48+i*19,l,14,400,'#6E5747'))}
+  for(let g=t.min;g<=t.max;g++){const y=t.Y(g);if(g<t.max)o+=`<path d="M16 ${y-RG/2}H${LW-24}" stroke="#E8D3BC"/>`;o+=T(16,y+26,'Колено '+g,17,800,'#3B2A21');wrap(GEN(g),`400 14px ${fam}`,LW-30,4).forEach((l,i)=>o+=T(16,y+48+i*19,l,14,400,'#6E5747'))}
   o+=t.heads.map(([x,b])=>T(x,32,'Ветвь '+b+' · '+HEAD[b],16,800,BR[b],mid)).join('');
-  o+=t.lines.map(([d,h])=>`<path d="${d}" fill="none" stroke="#C79B74" stroke-width="3" stroke-linecap="round" ${h?'stroke-dasharray="4 5"':''}/>`).join('');
+  o+=t.lines.slice().sort((a,b)=>!!a[2].main-!!b[2].main).map(([d,h,k])=>`<path d="${d}" fill="none" stroke="${k.main?'#B98A62':BL[k.b]}" stroke-width="${k.main?3.5:2.5}" stroke-linecap="round" ${h?'stroke-dasharray="4 6"':''}/>`).join('');
   t.cards.forEach((k,i)=>{const p=k.p,ok=named(p),w=CW-28,cd=codeOf(k),pw=W(cd,'600 13px')+18,nA=arc.filter(a=>!a.hidden&&mine(a,p,k.path)).length;
     o+=`<g transform="translate(${k.x} ${k.y})" role="button" tabindex="0" data-i="${i}" aria-label="${esc((ok?full(p)+', '+life(p):'Неизвестно: '+k.kin)+', номер '+cd)}">`;
     if(ok)o+=`<rect y="3" x="1" width="${CW-2}" height="${CH}" rx="14" fill="#6B3A1A" opacity=".1"/><rect class="c" width="${CW}" height="${CH}" rx="14" fill="${BF[k.b]}" stroke="${BL[k.b]}" stroke-width="2"/><rect x="14" y="14" width="${pw}" height="22" rx="11" fill="${BR[k.b]}"/>`+T(14+pw/2,29.5,cd,13,600,'#fff',mid);
