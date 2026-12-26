@@ -213,12 +213,14 @@ function build(){
     const f=p&&P.has(p[A])?p[A]:'',m=p&&P.has(p[B])?p[B]:'';
     if(n.gen<3||((f||m)&&n.gen<40)){n.f=node(f,path+'f');n.m=node(m,path+'m')}return n};
   const top=node(root?.ID,'');
+  // братья и сёстры в ряд: без пары — в середине, с парой — по краям, их мужья и жёны с внешней стороны. Возвращает [кто, сторона супруга]
+  const wed=k=>spouses(k).some(s=>!placed.has(s)),rowOf=l=>{if(l.length<2)return l.map(k=>[k,0]);const w=l.filter(wed),L=w.filter(k=>sexOf(P.get(k))==='ж'),R=w.filter(k=>!L.includes(k));while(L.length>R.length+1)R.unshift(L.pop());while(R.length>L.length+1)L.push(R.shift());return[...L.map(k=>[k,-1]),...l.filter(k=>!w.includes(k)).map(k=>[k,0]),...R.map(k=>[k,1])]};
   // человек с супругами и всеми потомками; b.x — его середина
-  const desc=(id,g,b,G,k0=0)=>{placed.add(id);const p=P.get(id),sp=spouses(id).filter(s=>!placed.has(s));sp.forEach(s=>placed.add(s));
+  const desc=(id,g,b,G,k0=0,out=0)=>{placed.add(id);const p=P.get(id),sp=spouses(id).filter(s=>!placed.has(s));sp.forEach(s=>placed.add(s));
     // места супругов: муж слева, жена справа; следующий (бывший) — с другой стороны
-    const sd=sexOf(p)==='м'||!sexOf(p)&&sexOf(P.get(sp[0]))!=='м'?1:-1,off=sp.map((s,i)=>(i%2?-sd:sd)*(1+(i>>1))),mate=k=>{const q=P.get(k);return sp.indexOf(q[A]===id?q[B]:q[A])};
-    const ks=kids(id).filter(k=>!placed.has(k)).map((k,i)=>[k,i,off[mate(k)]??0]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]);let low=null;const kx=[];
-    for(const k of ks){if(placed.has(k))continue;const d=desc(k,g-1,b,G,k0+1);if(low){const r=room(low,d)+(d.c.length>1||kx[kx.length-1][1].many?FAMG:0);d.many=d.c.length>1;move(d,r);join(low,d)}else{low=d;d.many=d.c.length>1}kx.push([k,d,d.x])}
+    const sd=sexOf(p)==='м'||!sexOf(p)&&sexOf(P.get(sp[0]))!=='м'?1:-1,off=sp.map((s,i)=>out?out*(i+1):(i%2?-sd:sd)*(1+(i>>1))),mate=k=>{const q=P.get(k);return sp.indexOf(q[A]===id?q[B]:q[A])};
+    const ks0=kids(id).filter(k=>!placed.has(k)).map((k,i)=>[k,i,off[mate(k)]??0]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]);const gr=new Map();for(const x of ks0)gr.set(x[2],[...(gr.get(x[2])||[]),x[0]]);const ks=[...gr.values()].flatMap(rowOf);let low=null;const kx=[];
+    for(const[k,o]of ks){if(placed.has(k))continue;const d=desc(k,g-1,b,G,k0+1,o);if(low){const r=room(low,d)+(d.c.length>1||kx[kx.length-1][1].many?FAMG:0);d.many=d.c.length>1;move(d,r);join(low,d)}else{low=d;d.many=d.c.length>1}kx.push([k,d,d.x])}
     const pts=kx.map(([k,,x])=>[k,x]),mid=pts.length?(pts[0][1]+pts[pts.length-1][1])/2:0,at=mid-(Math.min(0,...off)+Math.max(0,...off))/2*U,me=ONE(),t0=kinSide(G,k0,p);
     put1(me,at,g,{p,b,kin:t0});sp.forEach((s,i)=>put1(me,at+off[i]*U,g,{p:P.get(s),b:5,kin:kinWed(t0,P.get(s),g,former(id,s),kinSide(G,k0,P.get(s)))}));me.x=at;
     // семья: супруг (или никто) → дети. Записаны оба родителя — линия идёт от обоих; записан один — только от него
@@ -226,9 +228,11 @@ function build(){
     me.f.push(...by.values());if(low){low.x=null;join(me,low)}return me};
   // предок со своими братьями и сёстрами, над ним — его родители
   const place=(n,co)=>{const b=clan(n.path),left=n.path.endsWith('f'),F=n.f&&place(n.f,n.m?.p?.ID),M=n.m&&place(n.m,n.f?.p?.ID);let own=put1(ONE(),0,n.gen,{p:n.p,b,path:n.path,kin:kin(n.path)});own.x=0;own.ex=new Map();if(n.path===''){own.e.set(0,[-U/2-24,U/2+24])}const sib=[];
-    if(mode==='f'&&n.p&&n.path)spouses(n.p.ID).filter(x=>x!==co&&!placed.has(x)).forEach((x,i)=>{placed.add(x);const dx=(left?-1:1)*(i+1)*U;put1(own,dx,n.gen,{p:P.get(x),b:5,kin:kinWed(kin(n.path),P.get(x),n.gen,former(n.p.ID,x))});own.ex.set(x,own.c[own.c.length-1])});
+    const exs=mode==='f'&&n.p&&n.path?spouses(n.p.ID).filter(x=>x!==co&&!placed.has(x)):[];exs.forEach(x=>placed.add(x));
     if(mode==='f'&&n.p){const a=n.p[A],c=n.p[B],l=[...new Set([...(P.has(a)?kids(a):[]),...(P.has(c)?kids(c):[])])];
-      for(const k of l){if(placed.has(k))continue;const d=desc(k,n.gen,b,n.gen),q=P.get(k),half=(P.has(q[A])?q[A]:'')!==(P.has(a)?a:'')?(P.has(q[A])?'M':P.has(q[B])&&q[B]===c?'M':'F'):(P.has(q[B])?q[B]:'')!==(P.has(c)?c:'')?'F':'',oth=half==='M'?q[A]:half==='F'?q[B]:'',z=d.c.length>1||own.many?FAMG:0;own.many=d.c.length>1;move(d,left?-room(d,own)-z:room(own,d)+z);sib.push([d.c[0],half,oth]);d.x=null;join(own,d)}}
+      const l1=l.filter(k=>!placed.has(k)),wd=new Set(l1.filter(wed));l1.sort((x,y)=>wd.has(x)-wd.has(y));
+      for(const k of l1){if(placed.has(k))continue;const d=desc(k,n.gen,b,n.gen,0,left?-1:1),q=P.get(k),half=(P.has(q[A])?q[A]:'')!==(P.has(a)?a:'')?(P.has(q[A])?'M':P.has(q[B])&&q[B]===c?'M':'F'):(P.has(q[B])?q[B]:'')!==(P.has(c)?c:'')?'F':'',oth=half==='M'?q[A]:half==='F'?q[B]:'',z=d.c.length>1||own.many?FAMG:0;own.many=d.c.length>1;move(d,left?-room(d,own)-z:room(own,d)+z);sib.push([d.c[0],half,oth]);d.x=null;join(own,d)}}
+    for(const x of exs){const e=own.e.get(n.gen),X=left?e[0]-U/2:e[1]+U/2;put1(own,X,n.gen,{p:P.get(x),b:5,kin:kinWed(kin(n.path),P.get(x),n.gen,former(n.p.ID,x))});own.ex.set(x,own.c[own.c.length-1])}
     const fam={g:n.gen,b,main:1,ex:!!(n.f?.p&&n.m?.p&&former(n.f.p.ID,n.m.p.ID)),up:[],dn:[]};let all=own;const mineEx=own.ex;
     if(F){move(M,room(F,M)+(mode==='f'?FAMG:0));const hi=()=>{let d=Infinity;for(const[g,e]of M.e)if(own.e.has(g))d=Math.min(d,e[0]-own.e.get(g)[1]);return d},lo=room(F,own);
       if(lo>hi())move(M,lo-hi());move(own,Math.max(lo,Math.min(hi(),(F.x+M.x)/2)));
