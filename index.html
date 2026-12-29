@@ -10,7 +10,7 @@
 const add=(src,off)=>{const f=document.createElement('iframe');f.title='Родовое древо';f.className=off?'off':'';if(off)f.setAttribute('aria-hidden','true');f.src=src;document.body.append(f);return f};
 let own=false,view=null;try{own=localStorage.getItem('own')==='1'}catch{}
 const look=()=>{view??=add('view.html?'+Math.floor(Date.now()/3e5))};
-if(new URLSearchParams(location.search).has('view'))look();
+if(new URLSearchParams(location.search).has('mic')){}else if(new URLSearchParams(location.search).has('view'))look();
 else{const app=add(APP,true);app.allow='clipboard-read *; clipboard-write *; fullscreen *';if(!own)look();const t=setTimeout(()=>{look();},own?12000:0);
   window.appReady=()=>{clearTimeout(t);app.className='';app.removeAttribute('aria-hidden');view?.remove();view=null;try{localStorage.setItem('own','1')}catch{}};
   setTimeout(()=>{if(app.className)app.remove()},45000)}}
@@ -47,6 +47,18 @@ const start=(src,org)=>{const tell=(t,x={},tr)=>src.postMessage({drevo:t,...x},o
       while(p+k<=x.length){let s=0,n=0;for(let i=Math.floor(p);i<Math.floor(p+k)||!n;i++){s+=x[i];n++}out.push(Math.max(-32767,Math.min(32767,Math.round(s/n*32767))));p+=k}
       const cut=Math.floor(p);rest=x.slice(cut);pos=p-cut;while(out.length>=1600)pcm.push(Int16Array.from(out.splice(0,1600)));push();
       const s=Math.floor((Date.now()-t0)/1000);tell('level',{v:m,s});if(s>=570)stop(true)}})()};
+// MICPAGE: отдельное окно диктовки для страницы Google, где микрофон запрещён. Текст получает только наше приложение (адрес проверен)
+const back=new URLSearchParams(location.search).get('mic');if(back!=null){const good=OK.test(back)&&window.opener;document.title='Диктовка';document.body.innerHTML='<div id="mp"><h1>Говори, я печатаю</h1><p id="mt" aria-live="polite"></p><div id="mw"></div><b id="ms">0:00</b><div id="mb"><button id="mx">Отмена</button><button id="mo">В строку</button><button id="mg">Отправить</button></div></div>';
+  document.head.insertAdjacentHTML('beforeend','<style>#mp{height:100%;box-sizing:border-box;padding:28px 20px 24px;display:flex;flex-direction:column;gap:14px;font:500 20px/30px Nunito,system-ui,sans-serif;color:#3B2A21;max-width:720px;margin:auto}#mp h1{font-size:22px;margin:0;color:#BF4520}#mt{flex:1;overflow:auto;margin:0;background:#fff;border:1px solid #F0DECA;border-radius:20px;padding:16px 18px;white-space:pre-wrap}#mw{height:34px;display:flex;gap:3px;align-items:center;overflow:hidden}#mw i{width:4px;flex:none;border-radius:2px;background:#BF4520}#ms{font-variant-numeric:tabular-nums}#mb{display:flex;gap:10px}#mb button{flex:1;min-height:54px;border-radius:27px;border:1.5px solid #BF4520;background:#fff;color:#BF4520;font:700 17px Nunito,system-ui,sans-serif}#mb #mg{background:#BF4520;color:#fff;flex:1.4}#mb #mx{border-color:#F0DECA;color:#775F50}#mb button:disabled{opacity:.5}</style>');
+  const $=i=>document.getElementById(i),bars=[];let text='',send=false,cancel=false;const out=(m,tr)=>{if(good)opener.postMessage(m,back,tr)},busy=v=>{for(const i of['mo','mg'])$(i).disabled=v},again=()=>{$('mg').hidden=true;$('mo').disabled=false;$('mo').textContent='Ещё раз';$('mo').onclick=()=>{$('mp').querySelector('h1').textContent='Говори, я печатаю';$('mg').hidden=false;$('mo').textContent='В строку';$('mo').onclick=()=>end(false);go()};$('mx').textContent='Закрыть'};
+  const go=()=>{text='';send=cancel=false;busy(false);$('mt').textContent='';start({postMessage:(d,o,tr)=>{const t=d.drevo;
+      if(t==='text'){text=d.text;$('mt').textContent=text;$('mt').scrollTop=1e9;out({drevo:'dictated',text})}else if(t==='level'){bars.push(d.v);if(bars.length>90)bars.shift();$('mw').innerHTML=bars.slice(-Math.floor(innerWidth/7)).map(x=>`<i style="height:${Math.round(4+Math.min(1,Math.sqrt(x)*1.3)*28)}px"></i>`).join('');$('ms').textContent=Math.floor(d.s/60)+':'+String(d.s%60).padStart(2,'0')}
+      else if(t==='wait')$('mp').querySelector('h1').textContent='Дописываю…';else if(t==='audio'){out({...d,send},tr);text='';window.close()}
+      else if(t==='err')$('mp').querySelector('h1').textContent=d.name==='NotAllowedError'?'Микрофон не разрешён. Разреши его: значок «аА» или замочек слева от адреса, Настройки сайта, Микрофон.':'Запись не началась: '+d.name,again();
+      else if(t==='quiet')$('mp').querySelector('h1').textContent='Ничего не услышал. Попробуй ещё раз.',again();
+      else if(t==='end'&&!cancel&&text){out({drevo:'dictated',text,send});window.close();$('mp').querySelector('h1').textContent=good?'Готово. Закрой это окно, текст уже в строке.':'Готово. Скопируй текст.'}}},'');
+    fetch(/*GATE*/'https://script.google.com/macros/s/AKfycbwxSKKcFWMmZqbHNKZ-h3uotx_dj6kLVQgz_lsjWlGerg9t_TNbdLNPYCinTeO6qqpA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"voice":1}',credentials:'omit'}).then(r=>r.json()).then(j=>run?.token(j.voice),()=>run?.token(null))};
+  const end=(s)=>{send=s;busy(true);run?.stop(true)};$('mo').onclick=()=>end(false);$('mg').onclick=()=>end(true);$('mx').onclick=()=>{cancel=true;out({drevo:'dictated',text:''});run?.stop(false);window.close()};go()}
 addEventListener('message',e=>{if(!(OK.test(e.origin)||e.origin===location.origin&&e.source!==window)||!e.data?.drevo)return;const d=e.data;
   if(d.drevo==='ready')window.appReady?.();
   else if(d.drevo==='hello')e.source.postMessage({drevo:'host'},e.origin);

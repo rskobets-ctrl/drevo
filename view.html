@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <title>Родовое древо</title>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
 /* Стиль: тёплый семейный. Nunito; кремовый фон; терракотовый — действие; у каждой ветви свой цвет; шаг 8 px */
 :root{color-scheme:light;--bg:#FFF9F0;--card:#fff;--line:#F0DECA;--ink:#3B2A21;--mut:#775F50;--g:#BF4520;--deep:#9A3516;--soft:#FFEEE2;--red:#B3202C;--sh:0 1px 2px #6b3a1a12,0 8px 24px #6b3a1a1a}
@@ -32,8 +32,8 @@ h1{font-size:24px;line-height:30px;font-weight:800;margin:0;display:flex;align-i
 .seg button[aria-pressed=true]{background:#fff;color:var(--g);box-shadow:0 1px 3px #6b3a1a2b}
 #more{width:100%}
 main{flex:1;position:relative;min-height:0}
-#view{touch-action:pan-x pan-y;position:absolute;inset:0;overflow:auto;cursor:grab;display:flex}
-#view svg{flex:none;margin:45vh 45vw;display:block}
+#view{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:absolute;inset:0;overflow:auto;cursor:grab;display:flex}
+@media(max-width:900px){#view svg.sv{margin:22vh 22vw}}#view svg{flex:none;margin:45vh 45vw;display:block}
 #view g[role=button]{cursor:pointer;outline:none}
 #view g[role=button]:hover .c{stroke:#BF4520}#view g[role=button]:focus-visible .c,#view g.hit .c{stroke:#BF4520;stroke-width:3;stroke-dasharray:none}
 #zoom{position:absolute;right:24px;bottom:20px;display:flex;background:#fff;border-radius:12px;box-shadow:var(--sh),0 0 0 1px var(--line)}
@@ -139,7 +139,7 @@ header:has(#menu:not([hidden])){z-index:10}select:disabled{color:var(--mut);back
 #dock.ping{animation:ping .9s}@keyframes ping{30%{box-shadow:0 0 0 4px #BF452055,0 12px 40px #5a2f1424}}
 @media(max-width:900px){.side #msg{top:auto;bottom:calc(var(--dk,60px) + 20px);z-index:9;width:max-content}.forming #msg{bottom:84px}}
 @media(max-height:330px) and (max-width:900px){.filling #tip ol{grid-template-columns:1fr 1fr;gap:0 10px}.filling #tip small{display:none}.filling #tip li{font-size:12.5px}}
-</style></head><body>
+#view svg.xs .cnt{display:none}#view svg.xs .nmf{transform:translateY(27px)}</style></head><body>
 <header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V20M20 29l-8-7M20 26l8-7" stroke="#8A5A3A" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="11" cy="17" r="7.5" fill="#2F6F9F"/><circle cx="29" cy="15" r="7.5" fill="#A63A66"/><circle cx="16" cy="8.5" r="6.5" fill="#E3A32B"/><circle cx="23.5" cy="10" r="6.5" fill="#4C9455"/></svg>Родовое древо</h1><p id="stat"></p>
 <button id="qb" class="ico" aria-label="Поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button><div class="rel find"><input id="q" type="search" placeholder="Имя или номер" aria-label="Поиск по имени или номеру" autocomplete="off"><div id="hits" class="pop" hidden></div></div>
 <div class="seg"><button id="mA" aria-pressed="true">Предки</button><button id="mF" aria-pressed="false">Вся семья</button></div>
@@ -258,7 +258,7 @@ let ROD=new Map();const rods=cs=>{ROD=new Map();for(const c of cs)if(c.path!=nul
 const pathOf=()=>{const m=new Map(),go=(id,p)=>{if(!P.has(id)||p.length>40)return;if(!m.has(id))m.set(id,p);go(P.get(id)['Отец'],p+'f');go(P.get(id)['Мать'],p+'m')};if(root)go(root.ID,'');return m};
 
 // РАСКЛАДКА И РИСУНОК
-const CW=196,CH=172,LW=300,GAP=20,U=CW+GAP,RG=80,RH=CH+RG,TOPY=52,FAMG=30;
+const CW=196,CH=172,LW=300,GAP=20,U=CW+GAP,RG=64,HEADH=72,RH=CH+RG,TOPY=98,FAMG=30;
 let mode='a',zoom=1,cur;
 const mine=(a,p,path)=>p&&a.person===p.ID||path!=null&&a.person==='slot-'+path;
 // Раскладка по контуру: у каждого блока помним край в каждом поколении, соседние блоки раздвигаем ровно настолько, чтобы никто ни на кого не наехал
@@ -307,9 +307,9 @@ function build(){
   const gs=t.c.map(c=>c.g),max=Math.max(3,...gs),min=Math.min(0,...gs),tr=new Map();
   for(const f of t.f){const xs=[...f.up,...f.dn].map(q=>q.x);f.a=Math.min(...xs);f.z=Math.max(...xs)}
   for(const f of t.f.sort((a,b)=>(b.z-b.a)-(a.z-a.a))){const q=tr.get(f.g)||[];tr.set(f.g,q);let k=q.findIndex(o=>o.every(w=>w.z+14<f.a||w.a-14>f.z));if(k<0)k=q.push([])-1;q[k].push(f);f.k=k}
-  const STEP=18,ys=new Map();let y=TOPY;for(let g=max;g>=min;g--){ys.set(g,y);y+=CH+RG+STEP*Math.max(0,(tr.get(g-1)?.length||1)-1)}
+  const STEP=18,ys=new Map();let y=TOPY;const hr=new Set(t.c.filter(c=>c.path&&ROD.get(c.b)?.top===c.path).map(c=>c.g));for(let g=max;g>=min;g--){if(g<max&&hr.has(g))y+=HEADH;ys.set(g,y);y+=CH+RG+STEP*Math.max(0,(tr.get(g-1)?.length||1)-1)}
   const Y=g=>ys.get(g),lines=[];
-  for(const f of t.f){const n=tr.get(f.g).length,y0=Y(f.g+1)+CH,y1=Y(f.g)??y0+RG+STEP*(n-1),h=y0+(y1-y0-STEP*(n-1))/2+STEP*f.k,R=10,mx=f.up.reduce((a,u)=>a+u.x,0)/f.up.length,o={b:f.b,main:f.main};
+  for(const f of t.f){const n=tr.get(f.g).length,y0=Y(f.g+1)+CH,y1=Y(f.g)??y0+RG+STEP*(n-1),h=y0+RG/2+STEP*f.k,R=10,mx=f.up.reduce((a,u)=>a+u.x,0)/f.up.length,o={b:f.b,main:f.main};
     const bend=(x,ye)=>{const s=Math.sign(mx-x),r=Math.min(R,Math.abs(mx-x)),v=Math.sign(h-ye);return r<1?`M${x} ${ye}V${h}`:`M${x} ${ye}V${h-v*r}Q${x} ${h} ${x+s*r} ${h}H${mx}`};
     for(const u of f.up)lines.push([bend(u.x,y0),f.ex,o]);
     for(const d of f.dn)lines.push([bend(d.x,y1),d.half,d===f.dn[0]||!f.main?o:{b:f.b}])}
@@ -333,7 +333,7 @@ const wings=(w=2.4)=>'<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1
 function svg(t,fam){
   const T=(x,y,s,sz,w,f,a='')=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${f}" ${a}>${esc(s)}</text>`,mid='text-anchor="middle"';
   const W=(s,f)=>{cv.font=f+' '+fam;return cv.measureText(s).width};
-  let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}" font-family="${esc(fam)}">`;
+  let o=`<svg class="sv" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}" font-family="${esc(fam)}">`;
   // лента времени слева: кружок с номером колена, кто это и в какие годы жили
   o+=`<path d="M48 ${t.Y(t.max)+44}V${t.Y(t.min)+44}" stroke="#E3C3A2" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`;
   for(let g=t.min;g<=t.max;g++){const y=t.Y(g),e=ERA.get(g),c=['#BF4520','#C2602B','#B0743A','#94724C','#7A6457'][Math.max(0,Math.min(4,g))];
@@ -343,10 +343,12 @@ function svg(t,fam){
     if(e?.[0])line('Годы:',!e[1]?(/^≈/.test(e[0])?'примерно с '+e[0].slice(2):'с '+e[0]):e[0]+' – '+e[1]);
     if(e){const n=e[2],d=n%10,h=n%100;line('Всего:',n+' '+(d>1&&d<5&&(h<12||h>14)?'человека':'человек'))}}
   o+=t.lines.slice().sort((a,b)=>!!a[2].main-!!b[2].main).map(([d,h,k])=>`<path d="${d}" fill="none" stroke="${k.main?'#B98A62':BL[k.b]}" stroke-width="${k.main?5:2.5}" stroke-linecap="round" ${h?'stroke-dasharray="2 9"':''}/>`).join('');
-  // плашка рода над его старшим известным предком: линия к родителям проходит под ней
-  for(const k of t.cards){const R=k.path&&ROD.get(k.b);if(!R||R.top!==k.path||!R.name&&!R.ask)continue;const a=R.name?'Род '+R.name+(R.who?' ('+R.who+')':''):'Девичья фамилия?',c=R.name?' · '+R.n+' чел.':'',x=k.x+CW/2;let z=17;while(z>11&&W(a,`800 ${z}px`)+W(c,`600 ${z-2}px`)>184)z-=.5;const wa=W(a,`800 ${z}px`),w=wa+W(c,`600 ${z-2}px`)+26;
-    {const n=a+(R.name?' · '+R.n:'');let q=27;while(q>16&&W(n,`800 ${q}px`)>190)q-=.5;const v=W(n,`800 ${q}px`)+22;o+=`<g class="far" display="none"><rect x="${x-v/2}" y="${k.y-43}" width="${v}" height="39" rx="19" fill="${R.name?BR[k.b]:'#FFF9F0'}" ${R.name?'':`stroke="${BR[k.b]}" stroke-width="2" stroke-dasharray="4 4"`}/>`+T(x,k.y-15,n,q,800,R.name?'#fff':BR[k.b],mid)+'</g><g class="near">'}
-    o+=`<rect x="${x-w/2}" y="${k.y-34}" width="${w}" height="29" rx="14.500" fill="${R.name?BR[k.b]:'#FFF9F0'}" ${R.name?'':`stroke="${BR[k.b]}" stroke-width="1.500" stroke-dasharray="4 4"`}/>`+T(x-w/2+13,k.y-14,a,z,800,R.name?'#fff':BR[k.b])+(c?T(x-w/2+13+wa,k.y-14,c,z-2,600,'#fff','xml:space="preserve"'):'')+'</g>'}
+  // имя рода над его старшим известным предком: крупно, цветом рода, с просветом до карточки
+  for(const k of t.cards){const R=k.path&&ROD.get(k.b);if(!R||R.top!==k.path||!R.name&&!R.ask)continue;const x=k.x+CW/2,SER="Lora, Georgia, 'Times New Roman', serif",HL='text-anchor="middle" paint-order="stroke" stroke="#FFF9F0" stroke-width="9" stroke-linejoin="round" font-family="'+esc(SER)+'"';
+    const w1=(t,f,z)=>{cv.font=`${f} ${z}px ${SER}`;return cv.measureText(t).width},fit=(t,f,z,m)=>{while(z>13&&w1(t,f,z)>m)z-=.5;return z},d=R.n%10,h=R.n%100,cnt=R.n+' '+(d>1&&d<5&&(h<12||h>14)?'человека':'человек');
+    if(!R.name){for(const[cl,z0]of[['near',20],['far',27]]){const z=fit('Девичья фамилия?','italic 600',z0,204);o+=`<g class="${cl}"${cl==='far'?' display="none"':''}>`+T(x,k.y-(cl==='far'?26:20),'Девичья фамилия?',z,600,BR[k.b],HL+' font-style="italic"')+'</g>'}continue}
+    const nm='Род '+R.name;for(const[cl,z0,zc]of[['near',26,15],['far',28,22]]){const z=fit(nm,'700',z0,cl==='far'?210:198),c=cl==='far'?R.n+' чел.':cnt,wc=W(c,`700 ${zc}px`),l=cl==='far'?20:26;
+      const by=cl==='far'?28:21;o+=`<g class="${cl}"${cl==='far'?' display="none"':''}>`+T(x,k.y-by-(cl==='far'?29:25),nm,z,700,BR[k.b],HL+' class="nmf"')+`<g class="cnt"><path d="M${x-wc/2-10-l} ${k.y-by-zc*.32}h${l}M${x+wc/2+10} ${k.y-by-zc*.32}h${l}" stroke="${BR[k.b]}" stroke-width="${cl==='far'?2.5:1.500}" stroke-linecap="round" opacity=".45"/>`+T(x,k.y-by,R.who&&cl==='near'?R.who+' · '+R.n+' чел.':c,zc,700,BR[k.b],'text-anchor="middle" paint-order="stroke" stroke="#FFF9F0" stroke-width="6" stroke-linejoin="round"')+'</g></g>'}}
   if(t.lines.some(l=>l[1])){const y=Math.min(t.h-14,t.Y(t.min)+CH-6);o+=`<path d="M96 ${y-5}H140" stroke="#B98A62" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>`+T(150,y,'в разводе',14,600,'#775F50')}
   t.cards.forEach((k,i)=>{const p=k.p,ok=named(p),w=CW-28,cd=codeOf(k),pw=W(cd,'600 13px')+18,nA=arc.filter(a=>!a.hidden&&mine(a,p,k.path)).length;
     const me=k.path==='',anc=k.path!=null,ink=me?'#fff':'#3B2A21',soft=me?'#FFE9DC':'#6E5747';
@@ -362,7 +364,7 @@ function svg(t,fam){
       else if(im)o+=`<clipPath id="f${i}"><circle cx="${CW-48}" cy="48" r="36"/></clipPath><image href="${im}" x="${CW-84}" y="12" width="72" height="72" clip-path="url(#f${i})" preserveAspectRatio="xMidYMid slice"/><circle cx="${CW-48}" cy="48" r="36" fill="none" stroke="${me?'#fff':BR[k.b]}" stroke-width="2.500"/>`;
       else if(sx&&gone)o+=`<circle cx="${CW-50}" cy="47" r="27" fill="#fff"/><g transform="translate(${CW-77} 20) scale(1.35)">${face(sx,BR[k.b],'#fff')}</g>`;
       else if(sx)o+=`<g transform="translate(${CW-78} 13) scale(1.6)">${face(sx,me?'#fff':BR[k.b],me?'#BF4520':'#fff')}</g>`;
-      add(p['Фамилия']||p['Имя'],me?18:16,700,ink,w-off);if(p['Фамилия'])add(p['Имя']||'?',15,anc?700:600,ink,w-off);if(p['Отчество'])add(p['Отчество'],14,anc?600:500,ink);
+      add(p['Фамилия']||p['Имя'],me?18:16,700,ink,w-off);if(k.path?.endsWith('m')&&p['Фамилия']&&p['Фамилия при рождении']&&p['Фамилия при рождении']!==p['Фамилия'])add('('+p['Фамилия при рождении']+')',13,600,BR[k.b],w-off);if(p['Фамилия'])add(p['Имя']||'?',15,anc?700:600,ink,w-off);if(p['Отчество'])add(p['Отчество'],14,anc?600:500,ink);
       if(life(p))add(life(p),13,400,soft);if(p['Место рождения']&&y<(k.kin.length>24?92:114))add(place(p['Место рождения']),13,400,soft);if(p['Кратко']&&y<(k.kin.length>24?92:114))add(p['Кратко'],13,400,soft);
       if(k.kin){const ls=wrap(k.kin,`700 12.5px ${fam}`,nA?w-58:w,2);ls.forEach((l,q)=>near+=T(14,CH-32-14*(ls.length-1-q),l,12.5,700,me?'#fff':BR[k.b]))}const pc=filled(p).pct,t0='Заполнено '+pc+'%',tw=W(t0,'600 11.5px')+10,bw=w-tw;near+=T(14,CH-11,t0,11.5,600,soft)+`<rect x="${14+tw}" y="${CH-18}" width="${bw}" height="6" rx="3" fill="${me?'#fff':'#3B2A21'}" opacity="${me?.3:.12}"/>`+(pc?`<rect x="${14+tw}" y="${CH-18}" width="${Math.max(6,bw*pc/100)}" height="6" rx="3" fill="${me?'#fff':BR[k.b]}"/>`:'');o+='<g class="near">'+near+'</g>'}
     if(nA)o+=T(CW-14,ok?CH-32:CH-11,'архив '+nA,12,600,me?'#fff':BR[k.b],'text-anchor="end" class="near"');if(me)o+='</g>';o+='</g>'});
@@ -370,15 +372,15 @@ function svg(t,fam){
 }
 const FAM='Nunito, system-ui, sans-serif',view=$('view'),el=()=>view.firstElementChild;
 // лента памятки поднимает строку ввода: под неё у схемы свой запас
-const padY=()=>{document.body.classList.toggle('ro',$('dock').hidden);return $('dock').hidden?VIEW?76:0:innerWidth>=1420&&!document.body.classList.contains('side')?mode==='f'||cur?.max>4?232:104:innerWidth>1240?160:96},roomY=()=>view.clientHeight-padY();
-const setZ=(z,x,y)=>{const r=view.getBoundingClientRect(),s=el();x??=r.width/2;y??=r.height/2;const a=s.getBoundingClientRect(),px=(r.left+x-a.left)/zoom,py=(r.top+y-a.top)/zoom;zoom=Math.min(2.5,Math.max(.06,z));s.classList.toggle('lo',zoom<.52);s.setAttribute('width',cur.w*zoom);s.setAttribute('height',cur.h*zoom);s.style.borderBottom=padY()+'px solid transparent';s.style.boxSizing='content-box';const n=s.getBoundingClientRect();view.scrollLeft+=n.left+px*zoom-r.left-x;view.scrollTop+=n.top+py*zoom-r.top-y};
-const fitZ=()=>Math.min(1.1,(view.clientWidth-24)/cur.w,(roomY()-8)/cur.h);
+let beside=false;const padY=()=>{document.body.classList.toggle('ro',$('dock').hidden);return $('dock').hidden?VIEW?76:0:innerWidth>=1420&&!document.body.classList.contains('side')?beside?104:232:innerWidth>1240?160:96},roomY=()=>view.clientHeight-padY();
+const setZ=(z,x,y)=>{const r=view.getBoundingClientRect(),s=el();x??=r.width/2;y??=r.height/2;const a=s.getBoundingClientRect(),px=(r.left+x-a.left)/zoom,py=(r.top+y-a.top)/zoom;zoom=Math.min(2.5,Math.max(.06,z));s.classList.toggle('lo',zoom<.52);s.classList.toggle('xs',zoom<.24);s.setAttribute('width',cur.w*zoom);s.setAttribute('height',cur.h*zoom);s.style.borderBottom=padY()+'px solid transparent';s.style.boxSizing='content-box';const n=s.getBoundingClientRect();view.scrollLeft+=n.left+px*zoom-r.left-x;view.scrollTop+=n.top+py*zoom-r.top-y};
+const fitZ=()=>{const z=p=>Math.min(1.1,(view.clientWidth-24-(p?330:0))/cur.w,(roomY()-8)/cur.h);beside=false;const a=z(0);if(innerWidth<1420||$('dock').hidden)return a;beside=true;const b=z(1);if(b>a)return b;beside=false;return a};
 const center=i=>{const c=cur.cards[i],s=el().getBoundingClientRect(),r=view.getBoundingClientRect(),pw=$('panel').hidden||r.width<900?0:480;view.scrollLeft+=s.left+(c.x+CW/2)*zoom-r.left-(r.width-pw)/2;view.scrollTop+=s.top+(c.y+CH/2)*zoom-r.top-roomY()/2};
 const mark=i=>{el().querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));if(i>=0)el().querySelector(`[data-i="${i}"]`)?.classList.add('hit')};
-const mid0=()=>{const a=el().getBoundingClientRect(),b=view.getBoundingClientRect();if(a.width<=b.width+1)view.scrollLeft+=a.left-b.left-(b.width-a.width)/2;const h=cur.h*zoom,H=roomY();if(h<=H+1)view.scrollTop+=a.top-b.top-(H-h)/2};
+const mid0=()=>{const a=el().getBoundingClientRect(),b=view.getBoundingClientRect();const bw=b.width-(beside?330:0);if(a.width<=bw+1)view.scrollLeft+=a.left-b.left-(bw-a.width)/2;const h=cur.h*zoom,H=roomY();if(h<=H+1)view.scrollTop+=a.top-b.top-(H-h)/2};
 let fz=0,vw=0;addEventListener('resize',()=>{const go=()=>{if(cur&&view.clientWidth!==vw&&Math.abs(zoom-fz)<1e-6&&$('panel').hidden)draw()};setTimeout(go,150)});
 function draw(keep){cur=build();view.innerHTML=svg(cur,FAM);$('mA').setAttribute('aria-pressed',mode==='a');$('mF').setAttribute('aria-pressed',mode==='f');
-  setZ(keep?zoom:Math.max(view.clientWidth<700?.4:view.clientWidth<=1240?.36:.28,fitZ()));if(!keep){center(cur.cards.findIndex(c=>c.path===''));mid0();if(cur.h*zoom>roomY()){const a=el().getBoundingClientRect(),b=view.getBoundingClientRect();view.scrollTop+=a.top+cur.h*zoom-b.top-roomY()}fz=zoom;vw=view.clientWidth}
+  setZ(keep?zoom:Math.max(view.clientWidth<700?.4:view.clientWidth<=1240?.36:Math.min(.28,(fitZ(),roomY()-8)/cur.h),fitZ()));if(!keep){center(cur.cards.findIndex(c=>c.path===''));mid0();if(cur.h*zoom>roomY()){const a=el().getBoundingClientRect(),b=view.getBoundingClientRect();view.scrollTop+=a.top+cur.h*zoom-b.top-roomY()}fz=zoom;vw=view.clientWidth}
   const r=mode==='f'?D.people.filter(p=>!cur.placed.has(p.ID)):[];hk=LIVE&&mode==='f'?halfKids():[],bt=a=>a.map(p=>`<button data-p="${esc(p.ID)}">${esc(full(p))}</button>`).join('');$('rest').hidden=!r.length&&!hk.length;$('rest').innerHTML=(r.length?'Вне схемы<br>'+bt(r):'')+(hk.length?'<div>Записан один родитель, проверь второго<br>'+bt(hk)+'</div>':'')}
 function stat(){renum();if(LIVE)upCount(raw.upd);const n=[...pathOf()].filter(x=>x[1]&&named(P.get(x[0]))).length;
   $('stat').innerHTML=`Прямых предков <b>${n}</b> · всего в древе <b>${D.people.filter(named).length}</b>`+(LIVE||VIEW?'':' · копия от '+esc(raw.updated));
@@ -530,7 +532,21 @@ addEventListener('pointermove',e=>{if(!drag)return;const a=e.clientX-drag[0],b=e
 addEventListener('pointerup',()=>drag=null);
 // два пальца на телефоне и планшете: масштаб схемы
 let pin=null;const two=e=>{const[a,b]=e.touches,r=view.getBoundingClientRect();return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]};
-view.addEventListener('touchstart',e=>{pin=e.touches.length===2?[two(e)[0],zoom]:null},{passive:true});view.addEventListener('touchmove',e=>{if(!pin||e.touches.length!==2)return;e.preventDefault();moved=true;const[d,x,y]=two(e);setZ(pin[1]*d/pin[0],x,y)},{passive:false});view.addEventListener('touchend',()=>pin=null);
+let G=null,glide=0;const mids=t=>t.length>1?[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)]:[t[0].clientX,t[0].clientY,0];
+const lim=(v,at,max)=>Math.min(at,Math.max(at-max,v));
+const commit0=soft=>{if(!G)return;const g=G,q=el();G=null;cancelAnimationFrame(g.raf);if(g.s===1&&!g.tx&&!g.ty)return;q.style.transform=`translate(${g.tx}px,${g.ty}px) scale(${g.s})`;const was=q.getBoundingClientRect();q.style.transform=q.style.willChange='';if(g.s!==1){const r=view.getBoundingClientRect();setZ(zoom*g.s,g.x-r.left,g.y-r.top)}view.scrollLeft-=g.tx;view.scrollTop-=g.ty;
+  // упёрлись в край: схема возвращается плавно, а не прыжком
+  const now=q.getBoundingClientRect(),dx=was.left-now.left,dy=was.top-now.top;if(Math.hypot(dx,dy)>1.5&&!soft){q.style.transform=`translate(${dx}px,${dy}px)`;q.getBoundingClientRect();q.style.transition='transform .24s ease-out';q.style.transform='none';setTimeout(()=>{if(!G)q.style.transition=q.style.transform=''},260)}};
+const calm=()=>{el().style.transition=el().style.transform=''},begin=t=>{commit0(1);if(t.length>1)calm();const[x,y,d]=mids(t),r=el().getBoundingClientRect();G={x,y,d,n:Math.min(2,t.length),tx:0,ty:0,s:1,raf:0,log:[]};el().style.transformOrigin=(x-r.left)+'px '+(y-r.top)+'px'};
+view.addEventListener('touchstart',e=>{if(glide){cancelAnimationFrame(glide);glide=0;moved=true;G=null;begin(e.touches);G.held=1;return}begin(e.touches);if(e.touches.length>1)moved=true},{passive:true});
+view.addEventListener('touchmove',e=>{e.preventDefault();if(!G)return;const t=e.touches;if(Math.min(2,t.length)!==G.n){begin(t);return}const[x,y,d]=mids(t);let tx=x-G.x,ty=y-G.y;
+  if(G.n===1){if(!G.go){if(Math.hypot(tx,ty)<6)return;G.go=1;G.x=x;G.y=y;tx=ty=0;calm()}moved=true;tx=lim(tx,view.scrollLeft,view.scrollWidth-view.clientWidth);ty=lim(ty,view.scrollTop,view.scrollHeight-view.clientHeight);G.log.push([e.timeStamp,x,y]);while(G.log.length>2&&e.timeStamp-G.log[0][0]>90)G.log.shift()}
+  else G.s=Math.min(2.5,Math.max(.06,zoom*d/Math.max(40,G.d)))/zoom;
+  G.tx=tx;G.ty=ty;if(!G.raf)G.raf=requestAnimationFrame(()=>{if(!G)return;G.raf=0;const q=el();q.style.willChange='transform';q.style.transform=`translate(${G.tx}px,${G.ty}px) scale(${G.s})`})},{passive:false});
+const lift=e=>{const g=G;commit0();if(e.touches.length){begin(e.touches);return}
+  if(g?.n===1&&g.log.length>1&&e.timeStamp-g.log[g.log.length-1][0]<60){const a=g.log[0],b=g.log[g.log.length-1],dt=Math.max(16,b[0]-a[0]);let vx=(b[1]-a[1])/dt,vy=(b[2]-a[2])/dt,last=performance.now(),px=view.scrollLeft,py=view.scrollTop;if(Math.hypot(vx,vy)<.15)return;
+    const run=n=>{const k=Math.min(40,n-last);last=n;px-=vx*k;py-=vy*k;view.scrollLeft=px;view.scrollTop=py;const f=Math.exp(-k/320);vx*=f;vy*=f;if(Math.hypot(vx,vy)>.02)glide=requestAnimationFrame(run);else glide=0};glide=requestAnimationFrame(run)}};
+view.addEventListener('touchend',lift);view.addEventListener('touchcancel',lift);for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 view.addEventListener('click',e=>{if(!moved)open(e)});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}});
 view.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=view.getBoundingClientRect();setZ(zoom*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top)}else{e.preventDefault();const k=e.deltaMode===1?16:1;let x=e.deltaX*k,y=e.deltaY*k;if(e.shiftKey&&!x){x=y;y=0}view.scrollLeft+=x;view.scrollTop+=y}},{passive:false});
@@ -682,12 +698,13 @@ addEventListener('message',e=>{const d=e.data;if(e.source!==top||e.origin!==HOST
   else if(d.drevo==='text'){$('t').value=(base0?base0+' ':'')+d.text;$('t').dispatchEvent(new Event('input'));$('t').scrollTop=1e9}
   else if(d.drevo==='end'){recUI(false);pass=null;if(d.keep===false){$('t').value=base0;$('t').dispatchEvent(new Event('input'))}else if(sendAfter&&d.heard){sendAfter=false;$('ask').requestSubmit()}else if(!sendAfter){if(!touch)$('t').focus()}}
   else if(d.drevo==='err'){recUI(false);sendAfter=false;say(d.name==='NotAllowedError'?'Микрофон не разрешён. Нажми на значок слева от адреса, разреши микрофон и попробуй ещё раз. На iPhone: «аА» или значок страницы слева от адреса, Настройки веб-сайта, Микрофон.':d.name==='NotFoundError'?'Микрофон не найден. Подключи его и попробуй ещё раз.':'Запись не началась: '+d.name,18)}});
+let micW=null;addEventListener('message',e=>{const d=e.data;if(!micW||e.source!==micW||e.origin!==HOST||!d?.drevo)return;if(d.drevo==='dictated'){$('t').value=(base0?base0+' ':'')+d.text;$('t').dispatchEvent(new Event('input'));if(d.send)$('ask').requestSubmit()}else if(d.drevo==='audio'){$('t').value=base0;hear([d.buf],d.type).then(ok=>{if(ok&&d.send)$('ask').requestSubmit()})}});
 $('rx').onclick=()=>{sendAfter=false;top.postMessage({drevo:'stop',keep:false},HOST)};
 // чужой сайт не должен показывать древо внутри себя
 const outer=[...(location.ancestorOrigins||[])].pop();if(LIVE&&outer&&outer!==HOST&&outer!=='https://script.google.com'){document.body.textContent='Открой древо по основной ссылке.';throw Error('чужая рамка')}
 if((LIVE||VIEW)&&top!==window)top.postMessage({drevo:'hello'},'*');
 $('mic').onclick=()=>{if(rec){top.postMessage({drevo:'stop'},HOST);return}if(!A.on){settings();return}
-  if(!host){say(touch?'В этом окне Google не даёт микрофон. Нажми на строку и диктуй кнопкой микрофона на клавиатуре телефона.':'Голос работает по основной ссылке: '+HOST.replace('https://','')+'/drevo',15);return}
+  if(!host){if(micW&&!micW.closed){micW.focus();return}base0=$('t').value.trim();micW=window.open(HOST+'/drevo/?mic='+encodeURIComponent(location.origin),'_blank');if(!micW)say('Браузер не открыл окно диктовки. Разреши всплывающие окна и нажми ещё раз.',12);return}
   base0=$('t').value.trim();sendAfter=false;recUI(true);top.postMessage({drevo:'start'},HOST);getPass().then(v=>v,()=>null).then(v=>top.postMessage({drevo:'token',v},HOST))};
 for(const n of ['t','mic'])$(n).addEventListener('pointerdown',()=>{if(host&&A.on&&!rec)getPass().catch(()=>{})});
 const grow=()=>{$('t').style.height='44px';if($('t').value)$('t').style.height=$('t').scrollHeight+2+'px';state()};
