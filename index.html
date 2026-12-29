@@ -6,6 +6,7 @@
 <body>
 <script>
 // Всем: view.html, только просмотр отобранных данных. Роману (вход проверяет Google): приложение с правкой и микрофоном поверх него.
+{const k=()=>{const m=location.hash.match(/^#k=([\w.-]{10,80})$/);if(!m)return false;window.DKEY=m[1];try{localStorage.setItem('drevoKey',m[1])}catch{}history.replaceState(null,'',location.pathname+location.search);return true};k();addEventListener('hashchange',()=>{if(k())location.reload()})}
 {const APP='https://script.google.com/macros/s/AKfycbxlsCFn4C26cHInUlnpIdH1WMhfUR-hjjnJUQg_v-pTmM5FKr78Qmq0gRGqiaXKSXwhvQ/exec';
 const add=(src,off)=>{const f=document.createElement('iframe');f.title='Родовое древо';f.className=off?'off':'';if(off)f.setAttribute('aria-hidden','true');f.src=src;document.body.append(f);return f};
 let own=false,view=null;try{own=localStorage.getItem('own')==='1'}catch{}
