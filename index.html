@@ -9,7 +9,7 @@
 {const APP='https://script.google.com/macros/s/AKfycbxlsCFn4C26cHInUlnpIdH1WMhfUR-hjjnJUQg_v-pTmM5FKr78Qmq0gRGqiaXKSXwhvQ/exec';
 const add=(src,off)=>{const f=document.createElement('iframe');f.title='Родовое древо';f.className=off?'off':'';if(off)f.setAttribute('aria-hidden','true');f.src=src;document.body.append(f);return f};
 let own=false,view=null;try{own=localStorage.getItem('own')==='1'}catch{}
-const look=()=>{view??=add('view.html')};
+const look=()=>{view??=add('view.html?'+Math.floor(Date.now()/3e5))};
 if(new URLSearchParams(location.search).has('view'))look();
 else{const app=add(APP,true);app.allow='clipboard-read *; clipboard-write *; fullscreen *';if(!own)look();const t=setTimeout(()=>{look();},own?12000:0);
   window.appReady=()=>{clearTimeout(t);app.className='';app.removeAttribute('aria-hidden');view?.remove();view=null;try{localStorage.setItem('own','1')}catch{}};
